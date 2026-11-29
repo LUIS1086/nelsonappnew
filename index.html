@@ -20,7 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <script>
-    /* v3.9.20 · html2canvas (199 KB) ya no se carga al abrir la app: se descarga la primera vez que se usa
+    /* v3.9.23 · html2canvas (199 KB) ya no se carga al abrir la app: se descarga la primera vez que se usa
        (tickets, QR, diagnósticos). Mientras tanto existe esta función puente con la MISMA firma, así que el
        resto del código la llama igual que antes; al terminar de cargar, la librería real la reemplaza. */
     (function () {
@@ -272,7 +272,7 @@
         <div class="splash-title" id="splash-biz-name">NELSON</div>
         <div class="splash-sub">Taller &amp; Repuestos</div>
         <div class="splash-bar-track"><div class="splash-bar-fill"></div></div>
-        <div class="splash-version" id="splash-version">v3.9.20</div>
+        <div class="splash-version" id="splash-version">v3.9.23</div>
     </div>
 
     <!-- PIN MODAL -->
@@ -352,6 +352,8 @@
                 </div>
             </div>
             <div class="flex items-center gap-3">
+                <a href="dashboard.html" id="dash-link" title="Dashboard" aria-label="Abrir el dashboard"
+                    class="w-10 h-10 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-center text-xl hover:bg-orange-500/20 hover:border-orange-500/40 active:scale-90 transition-all">📊</a>
                 <button onclick="toggleTheme()" id="theme-btn" title="Cambiar tema" style="display:none;"
                     class="w-10 h-10 rounded-2xl bg-white/10 border border-white/10 flex items-center justify-center text-xl hover:bg-orange-500/20 hover:border-orange-500/40 active:scale-90 transition-all">
                     🌙
@@ -788,7 +790,6 @@
 
                 <p style="font-size:9px;font-weight:900;letter-spacing:3px;color:#2a3a55;text-transform:uppercase;padding:10px 4px 6px;margin:0;">ANÁLISIS</p>
 
-
                 <button onclick="openStatsModal()" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 8px;border-radius:16px;background:transparent;border:none;cursor:pointer;">
                     <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#6d28d9,#7c3aed);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(109,40,217,0.4);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:#a78bfa;margin:0;">Estadísticas</p><p style="font-size:11px;color:#3a4a6a;margin:2px 0 0;">Resumen mensual y top repuestos</p></div></div>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a3a55" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
@@ -909,7 +910,7 @@
                                 <p style="font-size:15px;font-weight:900;color:#f1f5f9;margin:0;letter-spacing:-0.3px;">Luis Eduardo Gaviria</p>
                                 <p style="font-size:10px;color:#64748b;margin:3px 0 0;font-weight:700;display:flex;align-items:center;gap:6px;">
                                     <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;box-shadow:0 0 6px rgba(16,185,129,0.6);animation:pulseDot 2s ease-in-out infinite;"></span>
-                                    NelsonApp Pro · <span id="credits-version">v3.9.20</span>
+                                    NelsonApp Pro · <span id="credits-version">v3.9.23</span>
                                 </p>
                             </div>
                             <span id="credits-arrow" style="font-size:14px;color:#64748b;transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);flex-shrink:0;">▼</span>
@@ -980,7 +981,6 @@
 
     </main>
 
-    <!-- ===== MODAL CHAT INTERNO DE ORDEN ===== -->
     <!-- ===== MODAL SELECTOR DE PRODUCTO (reemplaza select nativo) ===== -->
     <div id="modal-product-picker" class="hidden fixed inset-0 z-[4200] modal-product-picker-wrap" onclick="if(event.target===this)closeProductPicker()" style="z-index:8200;background:rgba(5,6,15,0.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);">
         <div id="pp-sheet" style="width:100%;max-width:560px;background:linear-gradient(180deg,#14172a 0%,#0d0f1a 100%);border-top-left-radius:28px;border-top-right-radius:28px;border:1px solid rgba(16,185,129,0.2);border-bottom:none;max-height:85vh;display:flex;flex-direction:column;box-shadow:0 -20px 60px rgba(0,0,0,0.6);">
@@ -1231,226 +1231,6 @@
                     <button onclick="quickChat('⏳ Esperando repuesto')" class="text-[10px] bg-slate-700/60 px-2 py-1 rounded-lg font-bold text-slate-300 active:scale-95">⏳ Sin repuesto</button>
                     <button onclick="quickChat('✅ Repuesto llegó')" class="text-[10px] bg-slate-700/60 px-2 py-1 rounded-lg font-bold text-slate-300 active:scale-95">✅ Llegó repuesto</button>
                     <button onclick="quickChat('🔧 En reparación')" class="text-[10px] bg-slate-700/60 px-2 py-1 rounded-lg font-bold text-slate-300 active:scale-95">🔧 Reparando</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===== MODAL CALENDARIO DE ENTREGAS ===== -->
-    <div id="modal-calendario" class="hidden fixed inset-0 z-[3800] modal-custom flex flex-col items-center justify-center p-4">
-        <div class="bg-[#111827] border border-white/10 w-full max-w-md rounded-[2rem] overflow-hidden shadow-2xl view-enter">
-            <div class="bg-gradient-to-r from-violet-700 to-violet-500 p-5 flex justify-between items-center">
-                <div>
-                    <h3 class="text-white font-black text-lg">📆 AGENDA DE ENTREGAS</h3>
-                    <p id="cal-period-label" class="text-violet-200 text-[10px] font-bold mt-0.5"></p>
-                </div>
-                <button onclick="closeCalendario()" class="text-white bg-black/30 w-9 h-9 rounded-full font-bold text-lg">✕</button>
-            </div>
-            <!-- Navegación de semanas -->
-            <div class="flex items-center justify-between px-5 pt-4 pb-2">
-                <button onclick="navCalendario(-1)" class="bg-slate-700/60 w-9 h-9 rounded-xl font-black text-slate-300 active:scale-95">‹</button>
-                <span id="cal-week-label" class="text-xs font-black text-white"></span>
-                <button onclick="navCalendario(1)" class="bg-slate-700/60 w-9 h-9 rounded-xl font-black text-slate-300 active:scale-95">›</button>
-            </div>
-            <!-- Grilla de días -->
-            <div id="cal-grid" class="px-4 pb-2 grid grid-cols-7 gap-1"></div>
-            <!-- Lista de órdenes del día seleccionado -->
-            <div class="px-4 pb-5">
-                <p id="cal-day-title" class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2"></p>
-                <div id="cal-day-orders" class="space-y-2 max-h-48 overflow-y-auto no-scrollbar"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===== MODAL PLAN DE PAGOS ===== -->
-    <div id="modal-payment-plan" class="hidden fixed inset-0 z-[3800] modal-custom flex flex-col items-center justify-center p-4">
-        <div class="bg-[#111827] border border-white/10 w-full max-w-md rounded-[2rem] overflow-hidden shadow-2xl view-enter">
-            <div class="bg-gradient-to-r from-blue-700 to-blue-500 p-5 flex justify-between items-center">
-                <div>
-                    <h3 class="text-white font-black text-lg">💳 PLAN DE PAGOS</h3>
-                    <p id="plan-order-subtitle" class="text-blue-200 text-[10px] font-bold mt-0.5"></p>
-                </div>
-                <button onclick="closePaymentPlan()" class="text-white bg-black/30 w-9 h-9 rounded-full font-bold text-lg">✕</button>
-            </div>
-            <div class="p-5 space-y-4 max-h-[70vh] overflow-y-auto no-scrollbar">
-                <!-- Resumen -->
-                <div class="grid grid-cols-3 gap-2">
-                    <div class="bg-black/30 rounded-xl p-3 text-center">
-                        <p class="text-[9px] text-slate-400 font-bold">TOTAL</p>
-                        <p id="plan-total" class="text-sm font-black text-white">$0</p>
-                    </div>
-                    <div class="bg-black/30 rounded-xl p-3 text-center">
-                        <p class="text-[9px] text-slate-400 font-bold">PAGADO</p>
-                        <p id="plan-paid" class="text-sm font-black text-emerald-400">$0</p>
-                    </div>
-                    <div class="bg-black/30 rounded-xl p-3 text-center">
-                        <p class="text-[9px] text-slate-400 font-bold">PENDIENTE</p>
-                        <p id="plan-pending" class="text-sm font-black text-rose-400">$0</p>
-                    </div>
-                </div>
-                <!-- Crear plan nuevo -->
-                <div id="plan-creator" class="bg-slate-800/50 rounded-2xl p-4 space-y-3 border border-white/5">
-                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest">Crear cuotas</p>
-                    <div class="grid grid-cols-2 gap-2">
-                        <div>
-                            <label class="text-[9px] text-slate-500 font-bold block mb-1">N° DE CUOTAS</label>
-                            <input type="number" id="plan-ncuotas" value="3" min="1" max="24" class="w-full text-center font-black text-blue-400" oninput="previewCuotas()">
-                        </div>
-                        <div>
-                            <label class="text-[9px] text-slate-500 font-bold block mb-1">VALOR POR CUOTA</label>
-                            <p id="plan-cuota-preview" class="text-emerald-400 font-black text-lg text-center mt-1">$0</p>
-                        </div>
-                    </div>
-                    <button onclick="createPaymentPlan()" class="w-full bg-blue-600 py-2 rounded-xl font-black text-xs uppercase active:scale-95 transition">✅ CREAR PLAN</button>
-                </div>
-                <!-- Lista de cuotas -->
-                <div>
-                    <p class="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">Cuotas</p>
-                    <div id="plan-cuotas-list" class="space-y-2"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===== MODAL PLANTILLAS DE ÓRDENES ===== -->
-    <div id="modal-plantillas" class="hidden fixed inset-0 z-[3900] modal-custom flex flex-col items-center justify-center p-4">
-        <div class="bg-[#111827] border border-white/10 w-full max-w-md rounded-[2rem] overflow-hidden shadow-2xl view-enter">
-            <div class="bg-gradient-to-r from-indigo-700 to-indigo-500 p-5 flex justify-between items-center">
-                <div>
-                    <h3 class="text-white font-black text-lg">📋 PLANTILLAS</h3>
-                    <p class="text-indigo-200 text-[10px] font-bold mt-0.5">Órdenes frecuentes guardadas</p>
-                </div>
-                <button onclick="closePlantillasModal()" class="text-white bg-black/30 w-9 h-9 rounded-full font-bold text-lg">✕</button>
-            </div>
-            <div class="p-4 space-y-3">
-                <button onclick="openGuardarPlantilla()" class="w-full bg-indigo-600/20 border border-indigo-500/40 text-indigo-300 py-3 rounded-xl font-black text-xs uppercase active:scale-95 transition">+ GUARDAR ORDEN ACTUAL COMO PLANTILLA</button>
-                <div id="plantillas-list" class="space-y-2 max-h-[55vh] overflow-y-auto no-scrollbar"></div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===== MODAL GUARDAR PLANTILLA ===== -->
-    <div id="modal-guardar-plantilla" class="hidden fixed inset-0 z-[4000] modal-custom flex flex-col items-center justify-center p-4">
-        <div class="bg-[#111827] border border-white/10 w-full max-w-sm rounded-2xl overflow-hidden shadow-2xl view-enter">
-            <div class="bg-gradient-to-r from-indigo-700 to-indigo-500 p-4 flex justify-between items-center">
-                <h3 class="text-white font-black">💾 GUARDAR PLANTILLA</h3>
-                <button onclick="closeGuardarPlantilla()" class="text-white bg-black/30 w-8 h-8 rounded-full font-bold">✕</button>
-            </div>
-            <div class="p-4 space-y-3">
-                <input type="text" id="plantilla-nombre" placeholder="Nombre de la plantilla (ej: Licuadora Oster)" class="w-full font-bold text-sm">
-                <p class="text-[10px] text-slate-500">Se guardará el equipo, falla y valor actual del formulario.</p>
-                <button onclick="guardarPlantilla()" class="w-full bg-indigo-600 py-3 rounded-xl font-black uppercase text-xs active:scale-95 transition">💾 GUARDAR</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===== MODAL CHECKLIST DE DIAGNÓSTICO ===== -->
-    <div id="modal-checklist" class="hidden fixed inset-0 z-[3900] modal-custom flex flex-col items-center justify-center p-4">
-        <div class="bg-[#111827] border border-white/10 w-full max-w-md rounded-[2rem] overflow-hidden shadow-2xl view-enter">
-            <div class="bg-gradient-to-r from-teal-700 to-teal-500 p-5 flex justify-between items-center">
-                <div>
-                    <h3 class="text-white font-black text-lg">✅ CHECKLIST</h3>
-                    <p id="checklist-subtitle" class="text-teal-200 text-[10px] font-bold mt-0.5">Puntos de verificación</p>
-                </div>
-                <button onclick="closeChecklistModal()" class="text-white bg-black/30 w-9 h-9 rounded-full font-bold text-lg">✕</button>
-            </div>
-            <div class="p-4 space-y-3">
-                <select id="checklist-tipo" class="w-full font-bold text-sm" onchange="renderChecklist()">
-                    <option value="licuadora">🍹 Licuadora</option>
-                    <option value="ventilador">💨 Ventilador</option>
-                    <option value="olla">🍲 Olla a presión</option>
-                    <option value="plancha">👔 Plancha</option>
-                    <option value="lavadora">🫧 Lavadora</option>
-                    <option value="nevera">❄️ Nevera / Refrigerador</option>
-                    <option value="tv">📺 TV / Monitor</option>
-                    <option value="general">🔧 General</option>
-                </select>
-                <div id="checklist-items" class="space-y-2 max-h-[50vh] overflow-y-auto no-scrollbar"></div>
-                <button onclick="aplicarChecklist()" class="w-full bg-teal-600 py-3 rounded-xl font-black uppercase text-xs active:scale-95 transition">✅ APLICAR AL DIAGNÓSTICO</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===== MODAL CALIFICACIONES ===== -->
-    <!-- ===== MODAL DASHBOARD ===== -->
-    <div id="modal-calificaciones" class="hidden fixed inset-0 z-[3900] modal-custom flex flex-col items-center justify-center p-4">
-        <div class="bg-[#111827] border border-white/10 w-full max-w-md rounded-[2rem] overflow-hidden shadow-2xl view-enter">
-            <div class="bg-gradient-to-r from-pink-700 to-pink-500 p-5 flex justify-between items-center">
-                <div>
-                    <h3 class="text-white font-black text-lg">⭐ CALIFICACIONES</h3>
-                    <p id="cal-avg-label" class="text-pink-200 text-[10px] font-bold mt-0.5">Reseñas de clientes</p>
-                </div>
-                <button onclick="closeCalificacionesModal()" class="text-white bg-black/30 w-9 h-9 rounded-full font-bold text-lg">✕</button>
-            </div>
-            <div id="calificaciones-content" class="p-4 space-y-3 max-h-[70vh] overflow-y-auto no-scrollbar"></div>
-        </div>
-    </div>
-
-    <!-- ===== MODAL PEDIR CALIFICACIÓN (post-entrega) ===== -->
-    <div id="modal-pedir-calificacion" class="hidden fixed inset-0 z-[9500] modal-custom flex flex-col items-center justify-end p-4">
-        <div class="bg-[#111827] border border-white/10 w-full max-w-sm rounded-[2rem] overflow-hidden shadow-2xl view-enter mb-4">
-            <div class="bg-gradient-to-r from-pink-700 to-pink-500 p-4 text-center">
-                <h3 class="text-white font-black text-base">⭐ ¿Cómo quedó el servicio?</h3>
-                <p id="pedir-cal-cliente" class="text-pink-200 text-[10px] font-bold mt-0.5"></p>
-            </div>
-            <div class="p-5 space-y-4">
-                <div class="flex justify-center gap-3" id="cal-stars-btns">
-                    <button onclick="selectStar(1)" class="cal-star text-3xl active:scale-90 transition" data-v="1">⭐</button>
-                    <button onclick="selectStar(2)" class="cal-star text-3xl active:scale-90 transition" data-v="2">⭐</button>
-                    <button onclick="selectStar(3)" class="cal-star text-3xl active:scale-90 transition" data-v="3">⭐</button>
-                    <button onclick="selectStar(4)" class="cal-star text-3xl active:scale-90 transition" data-v="4">⭐</button>
-                    <button onclick="selectStar(5)" class="cal-star text-3xl active:scale-90 transition" data-v="5">⭐</button>
-                </div>
-                <textarea id="cal-comentario" rows="2" placeholder="Comentario opcional…" class="w-full text-sm"></textarea>
-                <div class="flex gap-2">
-                    <button onclick="closePedirCalificacion()" class="flex-1 bg-slate-700 py-3 rounded-xl font-black text-xs uppercase active:scale-95">Omitir</button>
-                    <button onclick="guardarCalificacion()" class="flex-1 bg-pink-600 py-3 rounded-xl font-black text-xs uppercase active:scale-95">⭐ Guardar</button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- ===== MODAL GRÁFICA DE INGRESOS ===== -->
-    <div id="modal-grafica" class="hidden fixed inset-0 z-[3200] modal-custom flex flex-col items-center justify-center p-4">
-        <div class="bg-[#111827] border border-white/10 w-full max-w-md rounded-[2rem] overflow-hidden shadow-2xl view-enter">
-            <div class="bg-gradient-to-r from-emerald-700 to-emerald-500 p-5 flex justify-between items-center">
-                <div>
-                    <h3 class="text-white font-black text-lg">📈 INGRESOS POR MES</h3>
-                    <p class="text-emerald-200 text-[10px] font-bold mt-0.5">Últimos 6 meses</p>
-                </div>
-                <button onclick="closeGraficaIngresos()" class="text-white bg-black/30 w-9 h-9 rounded-full font-bold text-lg">✕</button>
-            </div>
-            <div class="max-h-[75vh] overflow-y-auto no-scrollbar">
-                <!-- Leyenda de colores -->
-                <div class="flex gap-5 px-5 pt-5 pb-1">
-                    <div class="flex items-center gap-2">
-                        <div class="w-3 h-3 rounded bg-emerald-400 flex-shrink-0"></div>
-                        <span class="text-[11px] text-slate-300 font-bold">Reparaciones</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <div class="w-3 h-3 rounded bg-blue-400 flex-shrink-0"></div>
-                        <span class="text-[11px] text-slate-300 font-bold">Ventas</span>
-                    </div>
-                </div>
-                <!-- Gráfica SVG -->
-                <div id="grafica-container" class="w-full px-3 pt-2" style="min-height:200px;height:clamp(200px,30vw,260px);"></div>
-                <!-- Cards resumen -->
-                <div class="grid grid-cols-3 gap-3 px-5 pt-4 pb-4" id="grafica-resumen"></div>
-                <!-- Meta semanal -->
-                <div id="meta-semanal-card" class="hidden mx-5 mb-6 bg-cyan-500/10 border border-cyan-500/20 rounded-2xl p-4 space-y-3">
-                    <p class="text-[10px] text-cyan-400 font-black uppercase tracking-widest">🎯 META SEMANAL</p>
-                    <div class="flex justify-between items-center">
-                        <span class="text-xs text-slate-300 font-bold" id="meta-sem-label">Esta semana</span>
-                        <span class="text-sm font-black text-cyan-400" id="meta-sem-pct">0%</span>
-                    </div>
-                    <div class="h-3 bg-white/10 rounded-full overflow-hidden">
-                        <div id="meta-sem-fill" class="h-full rounded-full transition-all duration-700" style="width:0%;background:linear-gradient(to right,#06b6d4,#22d3ee);"></div>
-                    </div>
-                    <div class="flex justify-between">
-                        <span class="text-xs text-slate-300 font-black" id="meta-sem-actual">$0</span>
-                        <span class="text-[11px] text-slate-500" id="meta-sem-goal">Meta: $0</span>
-                    </div>
-                    <p id="meta-sem-daily" class="text-[11px] text-amber-400 font-bold text-center"></p>
                 </div>
             </div>
         </div>
@@ -1731,43 +1511,8 @@
     </div>
 
     <!-- MODAL REPORTE TÉCNICOS -->
-    <div id="modal-tecnicos-report" class="hidden fixed inset-0 z-[3200] modal-custom flex flex-col items-center justify-center p-4">
-        <div class="bg-[#111827] border border-white/10 w-full max-w-md rounded-[2rem] overflow-hidden shadow-2xl view-enter">
-            <div class="bg-gradient-to-r from-blue-700 to-blue-500 p-5 flex justify-between items-center">
-                <div>
-                    <h3 class="text-white font-black text-lg">👷 REPORTE POR TÉCNICO</h3>
-                    <p id="tec-report-period" class="text-blue-200 text-[10px] font-bold mt-0.5"></p>
-                </div>
-                <button onclick="closeTecnicosReport()" class="text-white bg-black/30 w-9 h-9 rounded-full font-bold text-lg">✕</button>
-            </div>
-            <!-- Tabs período -->
-            <div class="flex gap-2 p-4 pb-0">
-                <button class="report-tab active" id="tec-tab-mes" onclick="loadTecnicosReport('mes')">Este mes</button>
-                <button class="report-tab" id="tec-tab-todo" onclick="loadTecnicosReport('todo')">Todo el tiempo</button>
-            </div>
-            <div id="tecnicos-report-content" class="p-4 space-y-3 max-h-[65vh] overflow-y-auto no-scrollbar"></div>
-        </div>
-    </div>
 
     <!-- MODAL REPORTE EQUIPOS -->
-    <div id="modal-equipos-report" class="hidden fixed inset-0 z-[3200] modal-custom flex flex-col items-center justify-center p-4">
-        <div class="bg-[#111827] border border-white/10 w-full max-w-md rounded-[2rem] overflow-hidden shadow-2xl view-enter">
-            <div class="bg-gradient-to-r from-amber-700 to-amber-500 p-5 flex justify-between items-center">
-                <div>
-                    <h3 class="text-white font-black text-lg">🔧 EQUIPOS MÁS REPARADOS</h3>
-                    <p class="text-amber-200 text-[10px] font-bold mt-0.5">Historial completo del taller</p>
-                </div>
-                <button onclick="closeEquiposReport()" class="text-white bg-black/30 w-9 h-9 rounded-full font-bold text-lg">✕</button>
-            </div>
-            <!-- Tabs -->
-            <div class="flex gap-2 p-4 pb-0 flex-wrap">
-                <button class="report-tab active" id="equ-tab-equipo" onclick="loadEquiposReport('equipo')">Por equipo</button>
-                <button class="report-tab" id="equ-tab-falla" onclick="loadEquiposReport('falla')">Fallas frecuentes</button>
-                <button class="report-tab" id="equ-tab-valor" onclick="loadEquiposReport('valor')">Por valor</button>
-            </div>
-            <div id="equipos-report-content" class="p-4 space-y-2 max-h-[65vh] overflow-y-auto no-scrollbar"></div>
-        </div>
-    </div>
 
     <div id="modal-edit-order" class="hidden fixed inset-0 z-[3000] modal-custom flex flex-col items-center justify-center p-4">
         <div class="bg-[#111827] border border-white/10 w-full max-w-md rounded-[2rem] overflow-hidden shadow-2xl view-enter">
@@ -2060,7 +1805,6 @@
             </div><!-- /ios-scroll-area -->
         </div><!-- /ios-modal-wrap -->
     </div>
-
 
     <div id="modal-client-history" class="hidden fixed inset-0 z-[3000] modal-custom flex flex-col items-center justify-center p-4">
         <div class="w-full max-w-md view-enter" style="background:linear-gradient(180deg,#14172a 0%,#0d0f1a 100%);border:1px solid rgba(249,115,22,0.25);border-radius:24px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,0.7);max-height:90vh;display:flex;flex-direction:column;">
@@ -2379,7 +2123,7 @@
                         <div class="cfg-title-wrap">
                             <p class="cfg-eyebrow">
                                 <span id="cfg-header-biz">NelsonApp Pro</span>
-                                <span class="cfg-version" id="cfg-header-version">v3.9.20</span>
+                                <span class="cfg-version" id="cfg-header-version">v3.9.23</span>
                             </p>
                             <h3 class="cfg-h1">Configuración</h3>
                         </div>
@@ -3113,12 +2857,11 @@
     <script src="js/modules/26-tour-guia.js"></script>
     <script src="js/modules/27-whatsapp-cola-proveedores.js"></script>
     <script src="js/modules/28-config-recordatorios-busqueda.js"></script>
-    <script src="js/modules/29-reportes-tecnicos-equipos.js"></script>
-    <script src="js/modules/30-tema-auto-push-proveedores.js"></script>
+        <script src="js/modules/30-tema-auto-push-proveedores.js"></script>
     <script src="js/modules/31-qr.js"></script>
-    <script src="js/modules/32-chat-calendario-planes.js"></script>
-    <script src="js/modules/33-plantillas-checklist-calificaciones.js"></script>
-    <script src="js/modules/34-dashboard-voz.js"></script>
+    <script src="js/modules/32-chat-orden.js"></script>
+    <script src="js/modules/33-pwa-service-worker-eventos.js"></script>
+    <script src="js/modules/34-voz-y-vencidas.js"></script>
     <script src="js/modules/35-exportacion-pdf-csv-excel.js"></script>
     <script src="js/modules/36-push-salud-app.js"></script>
     <script src="js/modules/37-aviso-actualizacion.js"></script>
@@ -3154,7 +2897,6 @@
             </div>
         </div>
     </div>
-
 
     <!-- Venta con datos de cliente y ticket imprimible -->
     <div id="invoice-sale-modal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="invoice-sale-title" onclick="if(event.target===this)closeInvoiceSaleModal()">
@@ -3244,7 +2986,6 @@
             </div>
         </div>
     </div>
-
 
 <script src="js/modules/39-ticket-venta.js"></script>
 <script src="js/seguimiento-config.js"></script>
