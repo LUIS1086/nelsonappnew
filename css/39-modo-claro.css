@@ -46,7 +46,6 @@ html[data-theme="light"] .text-rose-300 { color: #be123c !important; }
 html[data-theme="light"] .text-amber-300 { color: #92620a !important; }
 html[data-theme="light"] .text-orange-300 { color: #c2410c !important; }
 html[data-theme="light"] .text-emerald-300 { color: #047857 !important; }
-html[data-theme="light"] .report-tab.active { color: #c2410c !important; }
 /* Visores de fotos: pantalla oscura en ambos temas (el botón ✕ y los textos deben verse claros) */
 html[data-theme="light"] #modal-fotos button, html[data-theme="light"] #modal-compare button, html[data-theme="light"] #modal-delivery-photos button { color: #fff !important; }
 html[data-theme="light"] #modal-fotos button[class*="orange-600"] { color: #fdba74 !important; }
@@ -54,7 +53,6 @@ html[data-theme="light"] #modal-fotos button[class*="rose-600"] { color: #fda4af
 html[data-theme="light"] #modal-compare .text-violet-300 { color: #c4b5fd !important; }
 html[data-theme="light"] #modal-fotos [class*="bg-white"], html[data-theme="light"] #modal-compare [class*="bg-white"], html[data-theme="light"] #modal-delivery-photos [class*="bg-white"] { background: rgba(255,255,255,.16) !important; }
 /* Plan de pagos y repuestos usados */
-html[data-theme="light"] #modal-payment-plan [class*="bg-slate-"] { background: var(--nn-surface-2, #f6f8fc) !important; }
 html[data-theme="light"] #modal-payment-plan .text-slate-500, html[data-theme="light"] #modal-payment-plan .text-slate-400, html[data-theme="light"] .parts-sum-lbl { color: #5b6679 !important; }
 /* Configuración */
 html[data-theme="light"] #modal-config [class*="bg-[#3a3a3c]"] { background: var(--nn-surface-2, #f1f3f8) !important; color: var(--nn-text, #0f172a) !important; border: 1px solid var(--nn-line-2, rgba(15,23,42,.2)) !important; }

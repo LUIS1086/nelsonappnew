@@ -8,17 +8,11 @@
         #global-search-icon { position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:14px;pointer-events:none; }
         #global-search-results { position:absolute;top:calc(100% + 6px);left:0;right:0;background:#1a1d2e;border:1px solid rgba(255,255,255,0.1);border-radius:16px;z-index:200;max-height:320px;overflow-y:auto;box-shadow:0 8px 32px rgba(0,0,0,0.5);display:none; }
         #global-search-results.open { display:block;animation:slideUp 0.2s ease; }
-        .gsr-item { padding:10px 14px;cursor:pointer;border-bottom:1px solid rgba(255,255,255,0.05);transition:background 0.15s; }
-        .gsr-item:last-child { border-bottom:none; }
-        .gsr-item:hover { background:rgba(249,115,22,0.1); }
         .gsr-tag { display:inline-block;padding:1px 6px;border-radius:6px;font-size:9px;font-weight:800;margin-right:4px; }
         .gsr-tag.orden  { background:rgba(249,115,22,0.2);color:#fb923c; }
         .gsr-tag.stock  { background:rgba(16,185,129,0.2);color:#34d399; }
         .gsr-tag.cliente{ background:rgba(59,130,246,0.2);color:#60a5fa; }
         /* Pestaña activa en el modal de reportes */
-        .report-tab { padding:8px 14px;border-radius:10px;font-size:11px;font-weight:800;cursor:pointer;transition:all 0.2s;border:1px solid transparent;color:#64748b; }
-        .report-tab.active { background:rgba(249,115,22,0.15);border-color:rgba(249,115,22,0.3);color:#fb923c; }
-        .bar-track { height:8px;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden;flex:1; }
         .bar-fill  { height:100%;border-radius:99px;transition:width 0.7s ease; }
         .deadline-ok   { background:rgba(16,185,129,0.15);color:#34d399;border:1px solid rgba(16,185,129,0.3); }
         .deadline-warn { background:rgba(251,191,36,0.15);color:#fbbf24;border:1px solid rgba(251,191,36,0.3); }
