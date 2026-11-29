@@ -67,6 +67,11 @@ function abrir(htmlFile, errs) {
     await w.renderOrders(); await wait(600);
     if (!w.document.body.textContent.includes('Cliente Prueba')) fallos.push('index: la orden creada no aparece en la lista');
   } catch (e) { fallos.push('index: ' + e.message); }
+  try { // ── Funciones retiradas (v3.9.23) y acceso al dashboard ──
+    const retiradas = ['openCalendarioEntregas', 'openPaymentPlan', 'openChecklistModal', 'openCalificacionesModal', 'promptCalificacion', 'openPlantillasModal', 'openTecnicosReport', 'openEquiposReport', 'openGraficaIngresos', 'toggleDashboardInline', 'globalSearch', '_sendOrQueueWA'];
+    for (const n of retiradas) if (typeof w[n] === 'function') fallos.push('limpieza: la función retirada ' + n + ' sigue en la app');
+    if (!w.document.getElementById('dash-link') || !/dashboard\.html$/.test(w.document.getElementById('dash-link').href)) fallos.push('index: falta el botón para ir al dashboard');
+  } catch (e) { fallos.push('limpieza: ' + e.message); }
   try { // ── Control de caja: botón con el monto real y fila "Sin fecha" en vez de "Invalid Date" ──
     await w.put('gastos', { id: 'humo-g-sinfecha', det: 'Gasto sin fecha', val: 1000 });
     await w.openCajaModal(); await wait(200);
