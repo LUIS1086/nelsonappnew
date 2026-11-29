@@ -4,7 +4,7 @@
 module.exports = {
   content: { relative: true, files: ['../../index.html', '../../js/**/*.js'] },
   safelist: [
-    // js/modules/32-chat-calendario-planes.js: color segun el autor del mensaje
+    // js/modules/32-chat-orden.js: color segun el autor del mensaje
     'text-cyan-400', 'text-slate-400', 'text-orange-400',
     'bg-cyan-900/40', 'bg-slate-900/40',
     'border-cyan-500/20', 'border-slate-500/20',
