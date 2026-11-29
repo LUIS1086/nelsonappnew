@@ -1,59 +1,8 @@
 /* Nelson App Pro · js/modules/27-whatsapp-cola-proveedores.js
-   Cola de WhatsApp offline y pedidos a proveedores
+   Estado real de la conexión y pedidos a proveedores por WhatsApp (órdenes de compra)
    (extraido sin cambios de index.html; el orden de carga importa) */
-        // ════════════════════════════════════════════════════════════════════════
-        // COLA DE MENSAJES WHATSAPP PENDIENTES (se usa cuando hay offline)
-        // El indicador visual principal lo maneja showNetBadge (net-badge)
-        // ════════════════════════════════════════════════════════════════════════
-        function _getPendingMessagesCount() {
-            try {
-                const q = JSON.parse(localStorage.getItem('waQueue') || '[]');
-                return Array.isArray(q) ? q.length : 0;
-            } catch(e) { return 0; }
-        }
-
-        async function _flushWhatsappQueue() {
-            try {
-                const queue = JSON.parse(localStorage.getItem('waQueue') || '[]');
-                if (!queue.length) return;
-                showToast(`Abriendo ${queue.length} mensaje${queue.length !== 1 ? 's' : ''} pendiente${queue.length !== 1 ? 's' : ''}...`, 'info');
-                for (let i = 0; i < queue.length; i++) {
-                    const m = queue[i];
-                    if (!m || !m.url) continue;
-                    sessionStorage.setItem('_waJump', '1');
-                    window.open(m.url, '_blank');
-                    if (i < queue.length - 1) await new Promise(r => setTimeout(r, 1500));
-                }
-                localStorage.setItem('waQueue', '[]');
-                showToast('✅ Todos los mensajes fueron abiertos', 'success');
-            } catch(e) { console.warn('[flushWhatsappQueue]', e); }
-        }
-
-        // Helper: encolar o enviar al instante un mensaje según conexión real
-        function _sendOrQueueWA(url, label) {
-            if (_isReallyOnline()) {
-                sessionStorage.setItem('_waJump', '1');
-                window.open(url, '_blank');
-                return 'sent';
-            } else {
-                try {
-                    const q = JSON.parse(localStorage.getItem('waQueue') || '[]');
-                    q.push({ url, label: label || '', ts: Date.now() });
-                    localStorage.setItem('waQueue', JSON.stringify(q));
-                    showToast(`📥 Guardado · Se abrirá cuando vuelva la señal`, 'info');
-                    return 'queued';
-                } catch(e) { return 'failed'; }
-            }
-        }
-
         // Estado real de conexión (combina navigator.onLine + último ping verificado)
         let _lastOnlineVerified = true;
-        function _isReallyOnline() {
-            // Si navigator.onLine dice false, confiar en eso (está 100% desconectado del sistema)
-            if (!navigator.onLine) return false;
-            // Si navigator.onLine dice true, usar el resultado de nuestro último ping
-            return _lastOnlineVerified;
-        }
 
         // Ping real a internet para verificar conexión más allá de navigator.onLine
         // (algunos Android/WebView reportan onLine=false aunque haya datos, y al revés)
@@ -191,4 +140,3 @@
                 showAlert('No se pudo copiar automáticamente. Selecciona el texto manualmente.', 'info');
             }
         }
-

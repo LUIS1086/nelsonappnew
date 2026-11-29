@@ -1,6 +1,8 @@
 /* Nelson App Pro · js/modules/30-tema-auto-push-proveedores.js
    Tema automatico, notificaciones push y proveedores
    (extraido sin cambios de index.html; el orden de carga importa) */
+
+        let _autoThemeInterval = null;   // (antes en 29-reportes-tecnicos-equipos.js, módulo retirado)
         function saveAutoThemeConfig() {
             const enabled = document.getElementById('auto-theme-toggle')?.checked;
             const dayH    = parseInt(document.getElementById('auto-theme-day')?.value)  || 7;
@@ -203,4 +205,3 @@
         let _qrStream    = null;
         let _qrMode      = 'stock';
         let _qrAnimFrame = null;
-

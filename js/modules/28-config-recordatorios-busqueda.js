@@ -1,5 +1,5 @@
 /* Nelson App Pro · js/modules/28-config-recordatorios-busqueda.js
-   Recordatorios, documentos, red y busqueda global
+   Recordatorios, documentos y estado de red
    (extraido sin cambios de index.html; el orden de carga importa) */
         // ==================== RECORDATORIOS ====================
         function saveReminderConfig() {
@@ -81,19 +81,6 @@
             const r = document.getElementById('config-order-reset-year');  if (r) r.checked = localStorage.getItem('orderResetYear') === 'true';
         }
 
-        // ==================== SECCIONES COLAPSABLES CONFIG ====================
-        function toggleCfg(id, header) {
-            const body = document.getElementById(id);
-            if (!body) return;
-            const isOpen = body.classList.contains('open');
-            document.querySelectorAll('.cfg-body').forEach(b => b.classList.remove('open'));
-            document.querySelectorAll('.cfg-header').forEach(h => h.classList.remove('open'));
-            if (!isOpen) {
-                body.classList.add('open');
-                header.classList.add('open');
-                setTimeout(() => body.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
-            }
-        }
 
         function iosCfgToggle(id, rowEl) {
             const body = document.getElementById(id);
@@ -202,94 +189,3 @@
                 }
             });
         }, 60000);
-
-        // ==================== BÚSQUEDA GLOBAL ====================
-        let _gsrDebounce = null;
-        async function globalSearch(q) {
-            const box = document.getElementById('global-search-results');
-            if (!box) return;   // v3.9.17: la barra de búsqueda global ya no está en index.html
-            q = (q || '').trim().toUpperCase();
-            if (q.length < 2) { box.classList.remove('open'); return; }
-
-            clearTimeout(_gsrDebounce);
-            _gsrDebounce = setTimeout(async () => {
-                const [orders, stock, clientes] = await Promise.all([
-                    getAll('orders'), getAll('stock'), getAll('clientes')
-                ]);
-                const cur = getCurrency();
-                const results = [];
-
-                // Órdenes
-                orders.filter(o =>
-                    (o.nom||'').toUpperCase().includes(q) ||
-                    (o.equ||'').toUpperCase().includes(q) ||
-                    (o.det||'').toUpperCase().includes(q) ||
-                    (o.tel||'').includes(q) ||
-                    formatOrderNum(o.orderNum||0).includes(q)
-                ).slice(0,5).forEach(o => {
-                    const staEmoji = {recibido:'📥',revisión:'🔍',reparado:'✅',entregado:'📦'}[o.sta]||'📋';
-                    results.push({
-                        tipo:'orden', icon: staEmoji,
-                        titulo: `${formatOrderNum(o.orderNum||0)} · ${o.nom}`,
-                        sub: `${o.equ} — ${cur}${(o.val||0).toLocaleString()}`,
-                        action: () => { tab('ordenes'); document.getElementById('global-search-input').value=''; box.classList.remove('open'); }
-                    });
-                });
-
-                // Stock
-                stock.filter(s =>
-                    (s.n||'').toUpperCase().includes(q) ||
-                    (s.code||'').toUpperCase().includes(q) ||
-                    (s.cat||'').toUpperCase().includes(q)
-                ).slice(0,4).forEach(s => {
-                    results.push({
-                        tipo:'stock', icon:'🔩',
-                        titulo: s.n,
-                        sub: `Stock: ${s.q||0} uds · ${cur}${(s.p||0).toLocaleString()}`,
-                        action: () => { tab('ventas'); document.getElementById('global-search-input').value=''; box.classList.remove('open'); }
-                    });
-                });
-
-                // Clientes
-                clientes.filter(c => (c.nombre||'').toUpperCase().includes(q))
-                .slice(0,3).forEach(c => {
-                    results.push({
-                        tipo:'cliente', icon:'👤',
-                        titulo: c.nombre,
-                        sub: `Deuda: ${cur}${(c.deuda||0).toLocaleString()}`,
-                        action: () => { showClientHistory(c.nombre); document.getElementById('global-search-input').value=''; box.classList.remove('open'); }
-                    });
-                });
-
-                if (!results.length) {
-                    box.innerHTML = `<div class="gsr-item text-center text-slate-500 text-xs py-4">Sin resultados para "${escapeHtml(q)}"</div>`;
-                } else {
-                    box.innerHTML = results.map((r,i) => `
-                        <div class="gsr-item" onclick="_gsrItems[${i}].action()">
-                            <div class="flex items-center gap-2">
-                                <span style="font-size:16px;">${r.icon}</span>
-                                <div class="flex-1 min-w-0">
-                                    <div class="flex items-center gap-1">
-                                        <span class="gsr-tag ${r.tipo}">${r.tipo}</span>
-                                        <span class="text-xs font-bold text-white truncate">${escapeHtml(r.titulo)}</span>
-                                    </div>
-                                    <p class="text-[10px] text-slate-400 truncate">${escapeHtml(r.sub)}</p>
-                                </div>
-                            </div>
-                        </div>`).join('');
-                    window._gsrItems = results;
-                }
-                box.classList.add('open');
-            }, 220);
-        }
-
-        // Cerrar búsqueda al tocar fuera
-        document.addEventListener('click', e => {
-            if (!document.getElementById('global-search-bar')?.contains(e.target)) {
-                document.getElementById('global-search-results')?.classList.remove('open');
-            }
-        });
-
-        // ==================== REPORTE POR TÉCNICO ====================
-        let _tecReportMode = 'mes';
-
