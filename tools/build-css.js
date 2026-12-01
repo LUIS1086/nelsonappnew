@@ -16,10 +16,10 @@ const BUNDLES = {
     'tailwind', '17-responsive-premium-hardening', '12-extras-1', '13-extras-2',
     '14-configuracion-command-center', '15-nelson-ia', '18-native-premium', '19-desktop-premium',
     '20-responsive-pro', '21-ticket-venta', '22-seguimiento', '24-ios-fluidez',
-    '25-visual-refresh', '26-iconos-svg', '27-correcciones', '29-selector-ios', '30-tema-claro-oscuro', '31-recepcion', '32-orden-tarjeta', '33-resumen', '34-no-reparable', '35-comprobante-venta', '36-caja-venta', '37-datos', '38-inventario-cartera', '39-modo-claro', '40-logo', '41-editar-venta'
+    '25-visual-refresh', '26-iconos-svg', '27-correcciones', '29-selector-ios', '30-tema-claro-oscuro', '31-recepcion', '32-orden-tarjeta', '33-resumen', '34-no-reparable', '35-comprobante-venta', '36-caja-venta', '37-datos', '38-inventario-cartera', '39-modo-claro', '40-logo', '41-editar-venta', '42-tema-tokens', '43-tema-pulido'
   ],
   'css/dashboard.bundle.css': [    // dashboard.html
-    'dashboard', 'dashboard-premium', 'dashboard-ios'
+    'dashboard', 'dashboard-premium', 'dashboard-ios', '42-tema-tokens', 'dashboard-tema'
   ]
 };
 
