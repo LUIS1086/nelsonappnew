@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#07080f" id="meta-theme-color">
+<meta name="color-scheme" content="dark light">
+<script>/* Tema antes del primer pintado (evita el destello oscuro→claro). Misma lógica que applyTheme() en js/dashboard.js */
+(function(){try{var m=localStorage.getItem('appTheme');var l=m==='light'||((m==='system'||!m)&&window.matchMedia('(prefers-color-scheme: light)').matches);var r=document.documentElement;r.setAttribute('data-theme',l?'light':'dark');r.style.colorScheme=l?'light':'dark';var t=document.getElementById('meta-theme-color');if(t)t.setAttribute('content',l?'#f2f2f7':'#07080f');window.__bootLight=l;}catch(e){}})();
+document.addEventListener('DOMContentLoaded',function(){if(window.__bootLight){document.body.classList.remove('dark-mode');document.body.classList.add('light-mode');}});
+</script>
 <title>NelsonApp — Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

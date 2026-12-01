@@ -121,3 +121,7 @@ Vercel (sitio estático, sin build). Para el APK: PWABuilder con la URL de Verce
 
 Todas viven en `js/libs/` (jsPDF, autoTable, SheetJS, html2canvas, qrcode). **No cargues scripts desde un CDN**: la CSP de `vercel.json` los bloquea y la exportación a PDF/Excel dejaría de funcionar. `tools/verificar.js` avisa si alguien lo intenta.
 
+
+
+## Tema claro/oscuro (v3.9.24)
+Ver `docs/cambios/CAMBIOS-v3.9.24.md`. Colores de texto/estado: `css/42-tema-tokens.css`. Medir contraste: `python3 tools/contraste.py`.

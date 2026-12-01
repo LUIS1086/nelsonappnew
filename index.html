@@ -9,7 +9,7 @@
     <link rel="apple-touch-icon" href="icons/icon-192x192.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <meta name="theme-color" content="#0b0f1e">
+    <meta name="theme-color" content="#0a0c12">
     <meta name="color-scheme" content="dark light">
     <script>/* Tema antes del primer pintado (evita el destello oscuro→claro). Misma lógica que _paintTheme() en 04-tema-notificaciones-alertas.js */
     (function(){try{var m=localStorage.getItem('appTheme');var l=m==='light'||(m==='system'&&window.matchMedia('(prefers-color-scheme: light)').matches);var r=document.documentElement;r.setAttribute('data-theme',l?'light':'dark');r.style.colorScheme=l?'light':'dark';var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute('content',l?'#f2f2f7':'#0a0c12');window.__bootLight=l;}catch(e){}})();
@@ -96,8 +96,8 @@
             </div>
             <div id="sidebar-meta-wrap-desktop" style="display:none;margin-top:10px;">
                 <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
-                    <span style="font-size:8px;font-weight:700;color:#64748b;letter-spacing:2px;">META MES</span>
-                    <span id="sidebar-meta-pct" style="font-size:8px;font-weight:900;color:#10b981;">0%</span>
+                    <span style="font-size:8px;font-weight:700;color:var(--nn-c-muted,#64748b);letter-spacing:2px;">META MES</span>
+                    <span id="sidebar-meta-pct" style="font-size:8px;font-weight:900;color:var(--nn-c-ok,#10b981);">0%</span>
                 </div>
                 <div style="height:6px;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden;">
                     <div id="sidebar-meta-fill" style="height:100%;width:0%;background:linear-gradient(to right,#10b981,#34d399);border-radius:99px;transition:width 0.7s ease;"></div>
@@ -146,7 +146,7 @@
             </div>
 
             <div style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.06);">
-                <div style="font-size:9px;font-weight:800;color:#475569;letter-spacing:2px;text-transform:uppercase;padding:0 4px 8px;">Acciones rápidas</div>
+                <div style="font-size:9px;font-weight:800;color:var(--nn-c-muted,#475569);letter-spacing:2px;text-transform:uppercase;padding:0 4px 8px;">Acciones rápidas</div>
                 <div class="sidebar-nav-item" onclick="window.location.href='./dashboard.html'" style="padding:10px 16px;">
                     <span class="sidebar-nav-icon">📊</span>
                     <span class="sidebar-nav-label" style="font-size:12px;">Command Center</span>
@@ -257,7 +257,7 @@
                     <span class="kbd-hint">?</span>
                 </div>
             </div>
-            <p style="font-size:10px;color:#64748b;margin-top:14px;text-align:center;">Los atajos solo funcionan fuera de campos de texto</p>
+            <p style="font-size:10px;color:var(--nn-c-muted,#64748b);margin-top:14px;text-align:center;">Los atajos solo funcionan fuera de campos de texto</p>
         </div>
     </div>
 
@@ -272,7 +272,7 @@
         <div class="splash-title" id="splash-biz-name">NELSON</div>
         <div class="splash-sub">Taller &amp; Repuestos</div>
         <div class="splash-bar-track"><div class="splash-bar-fill"></div></div>
-        <div class="splash-version" id="splash-version">v3.9.23</div>
+        <div class="splash-version" id="splash-version">v3.9.24</div>
     </div>
 
     <!-- PIN MODAL -->
@@ -295,7 +295,7 @@
                 <div class="pin-dot"></div>
                 <div class="pin-dot"></div>
             </div>
-            <div id="pin-error" style="color:#f87171;font-size:11px;font-weight:700;text-align:center;min-height:20px;margin-bottom:22px;"></div>
+            <div id="pin-error" style="color:var(--nn-c-danger,#f87171);font-size:11px;font-weight:700;text-align:center;min-height:20px;margin-bottom:22px;"></div>
 
             <!-- Numpad -->
             <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 4px;">
@@ -414,7 +414,7 @@
                                             <span id="client-info-deuda" class="hidden" style="display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:900;letter-spacing:0.4px;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:rgba(251,146,60,0.15);color:#fdba74;border:1px solid rgba(251,146,60,0.3);"></span>
                                         </div>
                                         <div id="client-info-stats" style="font-size:11px;font-weight:700;color:#cbd5e1;line-height:1.3;"></div>
-                                        <div style="font-size:9px;font-weight:700;color:#60a5fa;margin-top:2px;">Toca para ver la ficha completa</div>
+                                        <div style="font-size:9px;font-weight:700;color:var(--nn-c-info,#60a5fa);margin-top:2px;">Toca para ver la ficha completa</div>
                                     </div>
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2.5" stroke-linecap="round" style="flex-shrink:0;"><polyline points="9 18 15 12 9 6"/></svg>
                                 </div>
@@ -444,8 +444,8 @@
                         <div style="display:flex;align-items:center;gap:12px;padding:10px;background:rgba(15,23,42,0.4);border:1px dashed rgba(249,115,22,0.2);border-radius:12px;">
                             <button onclick="openCamera('recepcion')" class="camera-btn" style="width:48px;height:48px;font-size:20px;">📸</button>
                             <div style="flex:1;min-width:0;">
-                                <div style="font-size:10px;font-weight:900;color:#fb923c;letter-spacing:1px;text-transform:uppercase;">Fotos de recepción</div>
-                                <div style="font-size:10px;color:#94a3b8;margin-top:2px;">Documenta el estado del equipo</div>
+                                <div style="font-size:10px;font-weight:900;color:var(--nn-c-accent,#fb923c);letter-spacing:1px;text-transform:uppercase;">Fotos de recepción</div>
+                                <div style="font-size:10px;color:var(--nn-c-muted,#94a3b8);margin-top:2px;">Documenta el estado del equipo</div>
                             </div>
                         </div>
                         <div id="previews" class="flex gap-2 overflow-x-auto py-1 no-scrollbar"></div>
@@ -524,7 +524,7 @@
                             <textarea id="c-notas" placeholder="Observaciones del técnico, detalles que no van en el recibo..." class="h-16 text-xs w-full pr-10"></textarea>
                             <button type="button" onclick="startVoiceInput('c-notas')" id="voice-btn-c-notas" class="voice-mic-btn absolute right-2 top-3" title="Dictado por voz">🎤</button>
                         </div>
-                        <div style="font-size:9px;color:#64748b;margin-top:4px;text-align:center;">Estas notas no aparecen en el recibo del cliente</div>
+                        <div style="font-size:9px;color:var(--nn-c-muted,#64748b);margin-top:4px;text-align:center;">Estas notas no aparecen en el recibo del cliente</div>
                     </div>
                 </details>
 
@@ -547,7 +547,7 @@
                     </div>
                 </div>
                 <div id="preview-card-live" style="background:linear-gradient(180deg,rgba(249,115,22,0.04),transparent);border:1px dashed rgba(249,115,22,0.25);border-radius:14px;padding:14px;min-height:180px;">
-                    <div style="text-align:center;color:#64748b;font-size:11px;padding:40px 0;">
+                    <div style="text-align:center;color:var(--nn-c-muted,#64748b);font-size:11px;padding:40px 0;">
                         ✏️ Completa el formulario para ver la vista previa
                     </div>
                 </div>
@@ -556,9 +556,9 @@
             <div class="card p-5 mt-3" style="background:linear-gradient(135deg,rgba(59,130,246,0.06),transparent);border-color:rgba(59,130,246,0.15);">
                 <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
                     <span style="font-size:16px;">💡</span>
-                    <div style="font-size:10px;font-weight:900;color:#60a5fa;letter-spacing:2px;text-transform:uppercase;">Tips del día</div>
+                    <div style="font-size:10px;font-weight:900;color:var(--nn-c-info,#60a5fa);letter-spacing:2px;text-transform:uppercase;">Tips del día</div>
                 </div>
-                <div id="taller-tips" style="font-size:12px;color:#94a3b8;line-height:1.5;">
+                <div id="taller-tips" style="font-size:12px;color:var(--nn-c-muted,#94a3b8);line-height:1.5;">
                     <div style="padding:6px 0;">• Presiona <span class="kbd-hint">N</span> para crear una nueva orden rápido</div>
                     <div style="padding:6px 0;">• Usa <span class="kbd-hint">/</span> para ir directo a buscar</div>
                     <div style="padding:6px 0;">• Toca la cámara para adjuntar fotos de recepción</div>
@@ -716,8 +716,8 @@
                         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
                     </div>
                     <div>
-                        <p style="font-size:14px;font-weight:800;color:#60a5fa;margin:0;">Google Drive</p>
-                        <p id="drive-status-text" style="font-size:11px;color:#4a5a7a;margin:2px 0 0;">No conectado</p>
+                        <p style="font-size:14px;font-weight:800;color:var(--nn-c-info,#60a5fa);margin:0;">Google Drive</p>
+                        <p id="drive-status-text" style="font-size:11px;color:var(--nn-c-muted,#4a5a7a);margin:2px 0 0;">No conectado</p>
                     </div>
                 </div>
                 <button id="drive-connect-btn" onclick="driveSignIn()" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:white;padding:10px 18px;border-radius:12px;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;border:none;cursor:pointer;box-shadow:0 4px 14px rgba(59,130,246,0.4);white-space:nowrap;">CONECTAR</button>
@@ -753,11 +753,11 @@
                 <!-- Texto -->
                 <div style="flex:1;min-width:0;">
                     <div style="display:flex;align-items:center;gap:8px;margin-bottom:3px;">
-                        <p style="font-size:10px;font-weight:900;letter-spacing:3px;color:#fb923c;text-transform:uppercase;margin:0;">ASISTENTE</p>
+                        <p style="font-size:10px;font-weight:900;letter-spacing:3px;color:var(--nn-c-accent,#fb923c);text-transform:uppercase;margin:0;">ASISTENTE</p>
                         <span style="font-size:8px;font-weight:900;color:#10b981;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);padding:2px 6px;border-radius:6px;letter-spacing:1px;">GRATIS</span>
                     </div>
                     <p style="font-size:17px;font-weight:900;color:#fff;margin:0;letter-spacing:-0.3px;">Nelson IA</p>
-                    <p style="font-size:11px;color:#94a3b8;margin:3px 0 0;line-height:1.4;">Pregúntale sobre deudas, órdenes, inventario y te redacta WhatsApps.</p>
+                    <p style="font-size:11px;color:var(--nn-c-muted,#94a3b8);margin:3px 0 0;line-height:1.4;">Pregúntale sobre deudas, órdenes, inventario y te redacta WhatsApps.</p>
                 </div>
 
                 <!-- Flecha -->
@@ -782,62 +782,62 @@
                 <div style="width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,rgba(255,107,26,0.25),rgba(255,107,26,0.08));border:1.5px solid rgba(255,107,26,0.35);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;">
                     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#ff6b1a" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M8.46 8.46a5 5 0 0 0 0 7.07"/></svg>
                 </div>
-                <p style="font-size:10px;font-weight:900;letter-spacing:3px;color:#ff6b1a;text-transform:uppercase;margin:0 0 3px;">Gestión</p>
+                <p style="font-size:10px;font-weight:900;letter-spacing:3px;color:var(--nn-c-accent,#ff6b1a);text-transform:uppercase;margin:0 0 3px;">Gestión</p>
                 <h3 style="font-size:20px;font-weight:900;color:#f0f4ff;margin:0;">Menú de Datos</h3>
             </div>
 
             <div class="admin-menu-list" style="padding:10px 12px;">
 
-                <p style="font-size:9px;font-weight:900;letter-spacing:3px;color:#2a3a55;text-transform:uppercase;padding:10px 4px 6px;margin:0;">ANÁLISIS</p>
+                <p style="font-size:9px;font-weight:900;letter-spacing:3px;color:var(--nn-c-muted,#2a3a55);text-transform:uppercase;padding:10px 4px 6px;margin:0;">ANÁLISIS</p>
 
                 <button onclick="openStatsModal()" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 8px;border-radius:16px;background:transparent;border:none;cursor:pointer;">
-                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#6d28d9,#7c3aed);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(109,40,217,0.4);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:#a78bfa;margin:0;">Estadísticas</p><p style="font-size:11px;color:#3a4a6a;margin:2px 0 0;">Resumen mensual y top repuestos</p></div></div>
+                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#6d28d9,#7c3aed);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(109,40,217,0.4);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:var(--nn-c-violet,#a78bfa);margin:0;">Estadísticas</p><p style="font-size:11px;color:var(--nn-c-muted,#3a4a6a);margin:2px 0 0;">Resumen mensual y top repuestos</p></div></div>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a3a55" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
 
                 <button onclick="openGarantiasModal()" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 8px;border-radius:16px;background:transparent;border:none;cursor:pointer;">
-                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#059669,#10b981);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(16,185,129,0.4);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:#34d399;margin:0;">Garantías</p><p style="font-size:11px;color:#3a4a6a;margin:2px 0 0;">Equipos con garantía activa o por vencer</p></div></div>
+                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#059669,#10b981);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(16,185,129,0.4);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:var(--nn-c-ok,#34d399);margin:0;">Garantías</p><p style="font-size:11px;color:var(--nn-c-muted,#3a4a6a);margin:2px 0 0;">Equipos con garantía activa o por vencer</p></div></div>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a3a55" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
 
                 <button onclick="openSeguimientoConfig()" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 8px;border-radius:16px;background:transparent;border:none;cursor:pointer;">
-                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#0369a1,#38bdf8);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(56,189,248,0.4);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:#7dd3fc;margin:0;">Seguimiento del cliente</p><p style="font-size:11px;color:#3a4a6a;margin:2px 0 0;">Enlace y QR para ver el estado del equipo</p></div></div>
+                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#0369a1,#38bdf8);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(56,189,248,0.4);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:var(--nn-c-info,#7dd3fc);margin:0;">Seguimiento del cliente</p><p style="font-size:11px;color:var(--nn-c-muted,#3a4a6a);margin:2px 0 0;">Enlace y QR para ver el estado del equipo</p></div></div>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a3a55" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
 
                 <button onclick="openRespaldoSupabase()" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 8px;border-radius:16px;background:transparent;border:none;cursor:pointer;">
-                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#15803d,#4ade80);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(74,222,128,0.35);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:#86efac;margin:0;">Respaldo en Supabase</p><p style="font-size:11px;color:#3a4a6a;margin:2px 0 0;">Copia completa con fotos en tu propia nube</p></div></div>
+                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#15803d,#4ade80);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(74,222,128,0.35);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 10h-1.3A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:var(--nn-c-ok,#86efac);margin:0;">Respaldo en Supabase</p><p style="font-size:11px;color:var(--nn-c-muted,#3a4a6a);margin:2px 0 0;">Copia completa con fotos en tu propia nube</p></div></div>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a3a55" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
 
                 <div style="height:1px;background:#1a2235;margin:8px 0;"></div>
-                <p style="font-size:9px;font-weight:900;letter-spacing:3px;color:#2a3a55;text-transform:uppercase;padding:6px 4px;margin:0;">OPERACIONES</p>
+                <p style="font-size:9px;font-weight:900;letter-spacing:3px;color:var(--nn-c-muted,#2a3a55);text-transform:uppercase;padding:6px 4px;margin:0;">OPERACIONES</p>
 
                 <button onclick="openOrdenesCompra()" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 8px;border-radius:16px;background:transparent;border:none;cursor:pointer;">
-                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#c2410c,#f97316);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(249,115,22,0.4);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:#fb923c;margin:0;">Órdenes de Compra</p><p style="font-size:11px;color:#3a4a6a;margin:2px 0 0;">Repuestos bajo mínimo · proveedor</p></div></div>
+                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#c2410c,#f97316);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(249,115,22,0.4);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:var(--nn-c-accent,#fb923c);margin:0;">Órdenes de Compra</p><p style="font-size:11px;color:var(--nn-c-muted,#3a4a6a);margin:2px 0 0;">Repuestos bajo mínimo · proveedor</p></div></div>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a3a55" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
 
                 <button onclick="openCajaModal()" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 8px;border-radius:16px;background:transparent;border:none;cursor:pointer;">
-                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#9f1239,#f43f5e);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(244,63,94,0.4);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:#fb7185;margin:0;">Cierre de Caja</p><p style="font-size:11px;color:#3a4a6a;margin:2px 0 0;">Ingresos, egresos y reinicio</p></div></div>
+                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#9f1239,#f43f5e);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(244,63,94,0.4);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:var(--nn-c-danger,#fb7185);margin:0;">Cierre de Caja</p><p style="font-size:11px;color:var(--nn-c-muted,#3a4a6a);margin:2px 0 0;">Ingresos, egresos y reinicio</p></div></div>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a3a55" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
 
                 <div style="height:1px;background:#1a2235;margin:8px 0;"></div>
-                <p style="font-size:9px;font-weight:900;letter-spacing:3px;color:#2a3a55;text-transform:uppercase;padding:6px 4px;margin:0;">AJUSTES</p>
+                <p style="font-size:9px;font-weight:900;letter-spacing:3px;color:var(--nn-c-muted,#2a3a55);text-transform:uppercase;padding:6px 4px;margin:0;">AJUSTES</p>
 
                 <button onclick="tourRestart()" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 8px;border-radius:16px;background:transparent;border:none;cursor:pointer;">
-                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#b45309,#f59e0b);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(245,158,11,0.35);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:#fcd34d;margin:0;">Primeros pasos</p><p style="font-size:11px;color:#3a4a6a;margin:2px 0 0;">Tour guiado para aprender la app</p></div></div>
+                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#b45309,#f59e0b);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(245,158,11,0.35);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="16.2 7.8 14.1 14.1 7.8 16.2 9.9 9.9 16.2 7.8"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:var(--nn-c-warn,#fcd34d);margin:0;">Primeros pasos</p><p style="font-size:11px;color:var(--nn-c-muted,#3a4a6a);margin:2px 0 0;">Tour guiado para aprender la app</p></div></div>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a3a55" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
 
                 <button onclick="downloadGuidePDF()" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 8px;border-radius:16px;background:transparent;border:none;cursor:pointer;">
-                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#be123c,#f43f5e);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(244,63,94,0.35);font-size:20px;">📄</div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:#fda4af;margin:0;">Guía imprimible (PDF)</p><p style="font-size:11px;color:#3a4a6a;margin:2px 0 0;">Para tener cerca del taller</p></div></div>
+                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#be123c,#f43f5e);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(244,63,94,0.35);font-size:20px;">📄</div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:var(--nn-c-danger,#fda4af);margin:0;">Guía imprimible (PDF)</p><p style="font-size:11px;color:var(--nn-c-muted,#3a4a6a);margin:2px 0 0;">Para tener cerca del taller</p></div></div>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a3a55" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
 
                 <button onclick="openChangePinModal()" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 8px;border-radius:16px;background:transparent;border:none;cursor:pointer;">
-                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#92400e,#f59e0b);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(245,158,11,0.35);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:#fcd34d;margin:0;">Cambiar PIN</p><p style="font-size:11px;color:#3a4a6a;margin:2px 0 0;">Actualizar contraseña de acceso</p></div></div>
+                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#92400e,#f59e0b);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(245,158,11,0.35);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:var(--nn-c-warn,#fcd34d);margin:0;">Cambiar PIN</p><p style="font-size:11px;color:var(--nn-c-muted,#3a4a6a);margin:2px 0 0;">Actualizar contraseña de acceso</p></div></div>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a3a55" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
 
@@ -854,20 +854,20 @@
                             </svg>
                         </div>
                         <div style="text-align:left;min-width:0;flex:1;">
-                            <p style="font-size:15px;font-weight:700;color:#7dd3fc;margin:0;">Desbloqueo con huella</p>
-                            <p id="biometric-row-sub" style="font-size:11px;color:#3a4a6a;margin:2px 0 0;">Acceso rápido y seguro</p>
+                            <p style="font-size:15px;font-weight:700;color:var(--nn-c-info,#7dd3fc);margin:0;">Desbloqueo con huella</p>
+                            <p id="biometric-row-sub" style="font-size:11px;color:var(--nn-c-muted,#3a4a6a);margin:2px 0 0;">Acceso rápido y seguro</p>
                         </div>
                     </div>
                     <div class="bio-switch" id="biometric-switch" aria-label="Activar huella"></div>
                 </button>
 
                 <button onclick="openAppHealthModal()" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 8px;border-radius:16px;background:transparent;border:none;cursor:pointer;">
-                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#065f46,#10b981);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(16,185,129,0.35);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:#34d399;margin:0;">Salud de la App</p><p style="font-size:11px;color:#3a4a6a;margin:2px 0 0;">Diagnóstico, espacio y alertas</p></div></div>
+                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#065f46,#10b981);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(16,185,129,0.35);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:var(--nn-c-ok,#34d399);margin:0;">Salud de la App</p><p style="font-size:11px;color:var(--nn-c-muted,#3a4a6a);margin:2px 0 0;">Diagnóstico, espacio y alertas</p></div></div>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a3a55" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
 
                 <button onclick="openAdvancedConfig()" style="width:100%;display:flex;align-items:center;justify-content:space-between;padding:12px 8px;border-radius:16px;background:transparent;border:none;cursor:pointer;">
-                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#0e7490,#06b6d4);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(6,182,212,0.4);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M8.46 8.46a5 5 0 0 0 0 7.07"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:#22d3ee;margin:0;">Configuración avanzada</p><p style="font-size:11px;color:#3a4a6a;margin:2px 0 0;">Apariencia, respaldos, plantillas</p></div></div>
+                    <div style="display:flex;align-items:center;gap:14px;"><div style="width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,#0e7490,#06b6d4);display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 14px rgba(6,182,212,0.4);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07M8.46 8.46a5 5 0 0 0 0 7.07"/></svg></div><div style="text-align:left;"><p style="font-size:15px;font-weight:700;color:var(--nn-c-info,#22d3ee);margin:0;">Configuración avanzada</p><p style="font-size:11px;color:var(--nn-c-muted,#3a4a6a);margin:2px 0 0;">Apariencia, respaldos, plantillas</p></div></div>
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2a3a55" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
                 </button>
 
@@ -908,12 +908,12 @@
                             <div style="flex:1;min-width:0;">
                                 <p style="font-size:9px;font-weight:900;color:rgba(249,115,22,0.85);letter-spacing:3px;text-transform:uppercase;margin:0 0 3px;">Desarrollado por</p>
                                 <p style="font-size:15px;font-weight:900;color:#f1f5f9;margin:0;letter-spacing:-0.3px;">Luis Eduardo Gaviria</p>
-                                <p style="font-size:10px;color:#64748b;margin:3px 0 0;font-weight:700;display:flex;align-items:center;gap:6px;">
+                                <p style="font-size:10px;color:var(--nn-c-muted,#64748b);margin:3px 0 0;font-weight:700;display:flex;align-items:center;gap:6px;">
                                     <span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:#10b981;box-shadow:0 0 6px rgba(16,185,129,0.6);animation:pulseDot 2s ease-in-out infinite;"></span>
-                                    NelsonApp Pro · <span id="credits-version">v3.9.23</span>
+                                    NelsonApp Pro · <span id="credits-version">v3.9.24</span>
                                 </p>
                             </div>
-                            <span id="credits-arrow" style="font-size:14px;color:#64748b;transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);flex-shrink:0;">▼</span>
+                            <span id="credits-arrow" style="font-size:14px;color:var(--nn-c-muted,#64748b);transition:transform 0.35s cubic-bezier(0.4,0,0.2,1);flex-shrink:0;">▼</span>
                         </div>
                     </button>
 
@@ -932,29 +932,29 @@
                                 <div style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;">
                                     <div style="width:26px;height:26px;border-radius:8px;background:rgba(16,185,129,0.18);display:flex;align-items:center;justify-content:center;font-size:13px;">🗄️</div>
                                     <div style="min-width:0;">
-                                        <p style="font-size:11px;font-weight:800;color:#34d399;margin:0;line-height:1.1;">IndexedDB</p>
-                                        <p style="font-size:8px;color:#64748b;margin:2px 0 0;font-weight:700;">Local DB</p>
+                                        <p style="font-size:11px;font-weight:800;color:var(--nn-c-ok,#34d399);margin:0;line-height:1.1;">IndexedDB</p>
+                                        <p style="font-size:8px;color:var(--nn-c-muted,#64748b);margin:2px 0 0;font-weight:700;">Local DB</p>
                                     </div>
                                 </div>
                                 <div style="background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.25);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;">
                                     <div style="width:26px;height:26px;border-radius:8px;background:rgba(59,130,246,0.18);display:flex;align-items:center;justify-content:center;font-size:13px;">☁️</div>
                                     <div style="min-width:0;">
-                                        <p style="font-size:11px;font-weight:800;color:#60a5fa;margin:0;line-height:1.1;">Google Drive</p>
-                                        <p style="font-size:8px;color:#64748b;margin:2px 0 0;font-weight:700;">Respaldo</p>
+                                        <p style="font-size:11px;font-weight:800;color:var(--nn-c-info,#60a5fa);margin:0;line-height:1.1;">Google Drive</p>
+                                        <p style="font-size:8px;color:var(--nn-c-muted,#64748b);margin:2px 0 0;font-weight:700;">Respaldo</p>
                                     </div>
                                 </div>
                                 <div style="background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.25);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;">
                                     <div style="width:26px;height:26px;border-radius:8px;background:rgba(249,115,22,0.18);display:flex;align-items:center;justify-content:center;font-size:13px;">📱</div>
                                     <div style="min-width:0;">
-                                        <p style="font-size:11px;font-weight:800;color:#fb923c;margin:0;line-height:1.1;">PWA</p>
-                                        <p style="font-size:8px;color:#64748b;margin:2px 0 0;font-weight:700;">Instalable</p>
+                                        <p style="font-size:11px;font-weight:800;color:var(--nn-c-accent,#fb923c);margin:0;line-height:1.1;">PWA</p>
+                                        <p style="font-size:8px;color:var(--nn-c-muted,#64748b);margin:2px 0 0;font-weight:700;">Instalable</p>
                                     </div>
                                 </div>
                                 <div style="background:rgba(139,92,246,0.08);border:1px solid rgba(139,92,246,0.25);border-radius:12px;padding:10px 12px;display:flex;align-items:center;gap:10px;">
                                     <div style="width:26px;height:26px;border-radius:8px;background:rgba(139,92,246,0.18);display:flex;align-items:center;justify-content:center;font-size:13px;">⚡</div>
                                     <div style="min-width:0;">
-                                        <p style="font-size:11px;font-weight:800;color:#c4b5fd;margin:0;line-height:1.1;">Offline First</p>
-                                        <p style="font-size:8px;color:#64748b;margin:2px 0 0;font-weight:700;">Sin internet</p>
+                                        <p style="font-size:11px;font-weight:800;color:var(--nn-c-violet,#c4b5fd);margin:0;line-height:1.1;">Offline First</p>
+                                        <p style="font-size:8px;color:var(--nn-c-muted,#64748b);margin:2px 0 0;font-weight:700;">Sin internet</p>
                                     </div>
                                 </div>
                             </div>
@@ -964,12 +964,12 @@
                                 <div style="font-size:18px;line-height:1;flex-shrink:0;margin-top:-1px;">🇨🇴</div>
                                 <div style="min-width:0;">
                                     <p style="font-size:11px;font-weight:800;color:#cbd5e1;margin:0;line-height:1.3;">Hecho con dedicación</p>
-                                    <p style="font-size:10px;color:#64748b;margin:3px 0 0;line-height:1.5;font-weight:600;">Para <span style="color:#fb923c;font-weight:800;">Todo Repuestos Nelson</span> · Neiva, Huila</p>
+                                    <p style="font-size:10px;color:var(--nn-c-muted,#64748b);margin:3px 0 0;line-height:1.5;font-weight:600;">Para <span style="color:var(--nn-c-accent,#fb923c);font-weight:800;">Todo Repuestos Nelson</span> · Neiva, Huila</p>
                                 </div>
                             </div>
 
                             <!-- Footer -->
-                            <p id="credits-copyright" style="font-size:9px;color:#3a4a6a;text-align:center;margin:14px 0 0;letter-spacing:1px;font-weight:700;">
+                            <p id="credits-copyright" style="font-size:9px;color:var(--nn-c-muted,#3a4a6a);text-align:center;margin:14px 0 0;letter-spacing:1px;font-weight:700;">
                                 © <span id="credits-year">2026</span> · TALLER PRO EDITION
                             </p>
                         </div>
@@ -992,7 +992,7 @@
             <div style="padding:6px 20px 14px;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;gap:12px;">
                 <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#059669,#10b981);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 12px rgba(16,185,129,0.4);">📦</div>
                 <div style="flex:1;min-width:0;">
-                    <div style="font-size:9px;font-weight:900;color:#34d399;letter-spacing:2.5px;text-transform:uppercase;">Nueva venta</div>
+                    <div style="font-size:9px;font-weight:900;color:var(--nn-c-ok,#34d399);letter-spacing:2.5px;text-transform:uppercase;">Nueva venta</div>
                     <div style="font-size:15px;font-weight:900;color:#f1f5f9;">Seleccionar producto</div>
                 </div>
                 <button onclick="closeProductPicker()" style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#94a3b8;font-size:15px;cursor:pointer;flex-shrink:0;">✕</button>
@@ -1019,7 +1019,7 @@
             <div style="padding:6px 20px 14px;border-bottom:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;gap:12px;">
                 <div style="width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#ea580c,#fb923c);display:flex;align-items:center;justify-content:center;font-size:18px;box-shadow:0 4px 12px rgba(251,146,60,0.4);">💰</div>
                 <div style="flex:1;min-width:0;">
-                    <div style="font-size:9px;font-weight:900;color:#fb923c;letter-spacing:2.5px;text-transform:uppercase;">Rebaja puntual</div>
+                    <div style="font-size:9px;font-weight:900;color:var(--nn-c-accent,#fb923c);letter-spacing:2.5px;text-transform:uppercase;">Rebaja puntual</div>
                     <div id="pe-product-name" style="font-size:14px;font-weight:900;color:#f1f5f9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">—</div>
                 </div>
                 <button onclick="closePriceEditor()" style="width:36px;height:36px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#94a3b8;font-size:15px;cursor:pointer;flex-shrink:0;">✕</button>
@@ -1029,27 +1029,27 @@
                 <!-- Aviso de que no afecta inventario -->
                 <div style="display:flex;align-items:center;gap:8px;padding:8px 12px;background:rgba(59,130,246,0.08);border:1px solid rgba(59,130,246,0.2);border-radius:10px;margin-bottom:16px;">
                     <span style="font-size:14px;">🔒</span>
-                    <span style="font-size:10px;font-weight:700;color:#93c5fd;line-height:1.35;">Este cambio aplica <strong>solo a esta venta</strong>. El precio del inventario no se modifica.</span>
+                    <span style="font-size:10px;font-weight:700;color:var(--nn-c-info,#93c5fd);line-height:1.35;">Este cambio aplica <strong>solo a esta venta</strong>. El precio del inventario no se modifica.</span>
                 </div>
 
                 <!-- Comparación original vs nuevo -->
                 <div style="display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin-bottom:18px;">
                     <div style="padding:12px;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:14px;text-align:center;">
-                        <div style="font-size:8px;font-weight:900;color:#64748b;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;">Original</div>
-                        <div id="pe-original" style="font-size:17px;font-weight:900;color:#94a3b8;font-variant-numeric:tabular-nums;">$0</div>
+                        <div style="font-size:8px;font-weight:900;color:var(--nn-c-muted,#64748b);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;">Original</div>
+                        <div id="pe-original" style="font-size:17px;font-weight:900;color:var(--nn-c-muted,#94a3b8);font-variant-numeric:tabular-nums;">$0</div>
                     </div>
-                    <div style="display:flex;align-items:center;justify-content:center;color:#475569;font-size:18px;font-weight:900;">→</div>
+                    <div style="display:flex;align-items:center;justify-content:center;color:var(--nn-c-muted,#475569);font-size:18px;font-weight:900;">→</div>
                     <div id="pe-new-card" style="padding:12px;background:linear-gradient(135deg,rgba(251,146,60,0.12),rgba(251,146,60,0.04));border:1px solid rgba(251,146,60,0.3);border-radius:14px;text-align:center;transition:all 0.2s ease;">
-                        <div style="font-size:8px;font-weight:900;color:#fb923c;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;">Nuevo</div>
-                        <div id="pe-new" style="font-size:17px;font-weight:900;color:#fb923c;font-variant-numeric:tabular-nums;">$0</div>
+                        <div style="font-size:8px;font-weight:900;color:var(--nn-c-accent,#fb923c);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;">Nuevo</div>
+                        <div id="pe-new" style="font-size:17px;font-weight:900;color:var(--nn-c-accent,#fb923c);font-variant-numeric:tabular-nums;">$0</div>
                     </div>
                 </div>
 
                 <!-- Input grande -->
                 <div style="margin-bottom:14px;">
-                    <label style="display:block;font-size:9px;font-weight:900;color:#64748b;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Nuevo precio unitario</label>
+                    <label style="display:block;font-size:9px;font-weight:900;color:var(--nn-c-muted,#64748b);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Nuevo precio unitario</label>
                     <div style="position:relative;display:flex;align-items:stretch;background:rgba(15,23,42,0.7);border:2px solid rgba(251,146,60,0.3);border-radius:16px;overflow:hidden;transition:border-color 0.15s ease;" id="pe-input-wrap">
-                        <span id="pe-currency" style="padding:0 6px 0 16px;display:flex;align-items:center;font-size:22px;font-weight:900;color:#fb923c;">$</span>
+                        <span id="pe-currency" style="padding:0 6px 0 16px;display:flex;align-items:center;font-size:22px;font-weight:900;color:var(--nn-c-accent,#fb923c);">$</span>
                         <input type="number" id="pe-input" inputmode="numeric" placeholder="0" min="0" oninput="onPriceEditorInput()" style="flex:1;min-width:0;background:transparent;border:none;outline:none;padding:14px 8px;font-size:26px;font-weight:900;color:#f1f5f9;font-variant-numeric:tabular-nums;letter-spacing:-0.5px;">
                         <button type="button" onclick="clearPriceEditorInput()" aria-label="Limpiar" style="padding:0 16px;background:transparent;border:none;color:#64748b;font-size:14px;cursor:pointer;">✕</button>
                     </div>
@@ -1058,7 +1058,7 @@
 
                 <!-- Descuentos rápidos (porcentaje) -->
                 <div style="margin-bottom:14px;">
-                    <div style="font-size:9px;font-weight:900;color:#64748b;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Descuento rápido</div>
+                    <div style="font-size:9px;font-weight:900;color:var(--nn-c-muted,#64748b);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Descuento rápido</div>
                     <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;">
                         <button type="button" onclick="applyPriceDiscount(5)" class="pe-chip">-5%</button>
                         <button type="button" onclick="applyPriceDiscount(10)" class="pe-chip">-10%</button>
@@ -1070,7 +1070,7 @@
 
                 <!-- Redondear -->
                 <div style="margin-bottom:14px;">
-                    <div style="font-size:9px;font-weight:900;color:#64748b;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Redondear al múltiplo</div>
+                    <div style="font-size:9px;font-weight:900;color:var(--nn-c-muted,#64748b);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Redondear al múltiplo</div>
                     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;">
                         <button type="button" onclick="roundPriceTo(1000)" class="pe-chip-soft">↓ $1.000</button>
                         <button type="button" onclick="roundPriceTo(5000)" class="pe-chip-soft">↓ $5.000</button>
@@ -1080,7 +1080,7 @@
 
                 <!-- Ajuste fino ± -->
                 <div style="margin-bottom:18px;">
-                    <div style="font-size:9px;font-weight:900;color:#64748b;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Ajuste fino</div>
+                    <div style="font-size:9px;font-weight:900;color:var(--nn-c-muted,#64748b);letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;">Ajuste fino</div>
                     <div style="display:flex;gap:6px;">
                         <button type="button" onclick="adjustPriceBy(-10000)" class="pe-step">−10k</button>
                         <button type="button" onclick="adjustPriceBy(-1000)" class="pe-step">−1k</button>
@@ -1265,12 +1265,12 @@
             <div style="padding:22px 20px 18px;background:radial-gradient(circle at 30% -10%,rgba(251,191,36,0.25),transparent 55%),linear-gradient(180deg,#1a1608 0%,#0f0c04 100%);border-bottom:1px solid rgba(251,191,36,0.2);text-align:center;">
                 <div style="font-size:48px;margin-bottom:6px;">👋</div>
                 <h2 style="font-size:22px;font-weight:900;color:#fef3c7;margin:0;letter-spacing:-0.5px;">¡Bienvenida!</h2>
-                <p style="font-size:12px;color:#fcd34d;font-weight:700;margin:6px 0 0;">Te voy a mostrar cómo usar la app</p>
+                <p style="font-size:12px;color:var(--nn-c-warn,#fcd34d);font-weight:700;margin:6px 0 0;">Te voy a mostrar cómo usar la app</p>
             </div>
             <div style="padding:18px 20px 20px;">
-                <p style="font-size:13.5px;font-weight:600;color:#cbd5e1;line-height:1.55;margin:0 0 14px;text-align:center;">En <strong style="color:#fcd34d;">2 minutos</strong> aprenderás lo más importante. Solo presiona <strong style="color:#fcd34d;">"Siguiente"</strong> para avanzar.</p>
+                <p style="font-size:13.5px;font-weight:600;color:#cbd5e1;line-height:1.55;margin:0 0 14px;text-align:center;">En <strong style="color:var(--nn-c-warn,#fcd34d);">2 minutos</strong> aprenderás lo más importante. Solo presiona <strong style="color:var(--nn-c-warn,#fcd34d);">"Siguiente"</strong> para avanzar.</p>
                 <div style="background:rgba(251,191,36,0.08);border:1px solid rgba(251,191,36,0.2);border-radius:12px;padding:10px 12px;margin-bottom:14px;">
-                    <p style="font-size:11px;font-weight:700;color:#fde68a;margin:0;line-height:1.5;"><strong>💡 Tip:</strong> Puedes salir del tour en cualquier momento y volver a verlo desde <strong>Datos → Primeros pasos</strong>.</p>
+                    <p style="font-size:11px;font-weight:700;color:var(--nn-c-warn,#fde68a);margin:0;line-height:1.5;"><strong>💡 Tip:</strong> Puedes salir del tour en cualquier momento y volver a verlo desde <strong>Datos → Primeros pasos</strong>.</p>
                 </div>
                 <div style="display:flex;gap:8px;margin-bottom:10px;">
                     <button onclick="tourEnd(true)" style="flex:1;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#cbd5e1;padding:12px;border-radius:12px;font-size:12px;font-weight:800;cursor:pointer;">Ya sé usarla</button>
@@ -1286,10 +1286,10 @@
             <div style="padding:22px 20px 18px;background:radial-gradient(circle at 30% -10%,rgba(16,185,129,0.25),transparent 55%),linear-gradient(180deg,#0a1e14 0%,#04100a 100%);border-bottom:1px solid rgba(16,185,129,0.2);text-align:center;">
                 <div style="font-size:48px;margin-bottom:6px;">🎉</div>
                 <h2 style="font-size:22px;font-weight:900;color:#d1fae5;margin:0;letter-spacing:-0.5px;">¡Terminaste!</h2>
-                <p style="font-size:12px;color:#6ee7b7;font-weight:700;margin:6px 0 0;">Ya sabes lo esencial</p>
+                <p style="font-size:12px;color:var(--nn-c-ok,#6ee7b7);font-weight:700;margin:6px 0 0;">Ya sabes lo esencial</p>
             </div>
             <div style="padding:18px 20px 20px;">
-                <p style="font-size:13px;font-weight:600;color:#cbd5e1;line-height:1.55;margin:0 0 14px;text-align:center;">Puedes empezar a usar la app. Si se te olvida algo, vuelve al tour desde <strong style="color:#6ee7b7;">Datos → Primeros pasos</strong>.</p>
+                <p style="font-size:13px;font-weight:600;color:#cbd5e1;line-height:1.55;margin:0 0 14px;text-align:center;">Puedes empezar a usar la app. Si se te olvida algo, vuelve al tour desde <strong style="color:var(--nn-c-ok,#6ee7b7);">Datos → Primeros pasos</strong>.</p>
                 <button onclick="tourEnd(false)" style="width:100%;background:linear-gradient(135deg,#10b981,#059669);border:none;color:#fff;padding:13px;border-radius:12px;font-size:13px;font-weight:900;cursor:pointer;letter-spacing:0.5px;box-shadow:0 6px 18px rgba(16,185,129,0.4);">✓ ¡Vamos a trabajar!</button>
             </div>
         </div>
@@ -1446,7 +1446,7 @@
                     <p id="qr-label-code" style="font-size:10px;color:#6b7280;font-family:monospace;margin:0;"></p>
                     <div id="qr-code-canvas" style="padding:6px;background:white;border-radius:8px;border:1px solid #e5e7eb;"></div>
                     <div id="qr-label-price-box" style="background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:6px 20px;text-align:center;width:100%;">
-                        <p style="font-size:9px;color:#16a34a;font-weight:700;font-family:sans-serif;margin:0;letter-spacing:1px;">PRECIO VENTA</p>
+                        <p style="font-size:9px;color:#15803d;font-weight:700;font-family:sans-serif;margin:0;letter-spacing:1px;">PRECIO VENTA</p>
                         <p id="qr-label-price" style="font-size:22px;font-weight:900;color:#15803d;font-family:sans-serif;margin:0;"></p>
                     </div>
                     <p id="qr-label-cat" style="font-size:9px;color:#9ca3af;font-family:sans-serif;margin:0;text-align:center;"></p>
@@ -1635,17 +1635,17 @@
             <div class="garantias-kpi-grid">
                 <div class="garantias-kpi-card" onclick="_filterGarantiasBySection('activas')" style="cursor:pointer;">
                     <span class="garantias-kpi-icon">✅</span>
-                    <div class="garantias-kpi-val" id="gar-kpi-activas" style="color:#34d399;">0</div>
+                    <div class="garantias-kpi-val" id="gar-kpi-activas" style="color:var(--nn-c-ok,#34d399);">0</div>
                     <div class="garantias-kpi-lbl">Activas</div>
                 </div>
                 <div class="garantias-kpi-card" onclick="_filterGarantiasBySection('porvencer')" style="cursor:pointer;">
                     <span class="garantias-kpi-icon">⏰</span>
-                    <div class="garantias-kpi-val" id="gar-kpi-porvencer" style="color:#fbbf24;">0</div>
+                    <div class="garantias-kpi-val" id="gar-kpi-porvencer" style="color:var(--nn-c-warn,#fbbf24);">0</div>
                     <div class="garantias-kpi-lbl">Por vencer</div>
                 </div>
                 <div class="garantias-kpi-card" onclick="_filterGarantiasBySection('vencidas')" style="cursor:pointer;">
                     <span class="garantias-kpi-icon">❌</span>
-                    <div class="garantias-kpi-val" id="gar-kpi-vencidas" style="color:#f87171;">0</div>
+                    <div class="garantias-kpi-val" id="gar-kpi-vencidas" style="color:var(--nn-c-danger,#f87171);">0</div>
                     <div class="garantias-kpi-lbl">Vencidas</div>
                 </div>
             </div>
@@ -1727,7 +1727,7 @@
                 <!-- GANANCIA REAL (si hay partsUsed) -->
                 <div id="stats-profit-card" class="stats-card stats-profit-card hidden">
                     <div class="stats-card-head">
-                        <span class="stats-card-title" style="color:#6ee7b7;">💎 Ganancia real del mes</span>
+                        <span class="stats-card-title" style="color:var(--nn-c-ok,#6ee7b7);">💎 Ganancia real del mes</span>
                         <span class="stats-card-sub">Con costos de repuestos</span>
                     </div>
                     <div class="stats-profit-grid">
@@ -1815,7 +1815,7 @@
             <div class="overflow-y-auto no-scrollbar" id="client-history-list" style="flex:1;padding:18px;-webkit-overflow-scrolling:touch;"></div>
             <!-- Footer registrar pago -->
             <div style="padding:14px 18px;border-top:1px solid rgba(255,255,255,0.06);background:rgba(5,6,15,0.4);">
-                <div style="font-size:9px;font-weight:900;color:#64748b;letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">💵 Registrar pago</div>
+                <div style="font-size:9px;font-weight:900;color:var(--nn-c-muted,#64748b);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;">💵 Registrar pago</div>
                 <div style="display:flex;gap:8px;">
                     <input type="number" id="payment-amount" placeholder="Monto" class="flex-1 text-center font-black" style="background:rgba(15,23,42,0.6);">
                     <button onclick="recordPayment()" style="padding:10px 16px;background:linear-gradient(135deg,#059669,#10b981);border:none;border-radius:12px;color:#fff;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 12px rgba(16,185,129,0.3);" class="active:scale-95 transition">✓ Registrar</button>
@@ -2037,7 +2037,7 @@
                 <div style="position:relative;display:flex;align-items:center;gap:12px;">
                     <div style="width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#2563eb,#60a5fa);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 8px 20px rgba(59,130,246,0.4);flex-shrink:0;">📊</div>
                     <div style="flex:1;min-width:0;">
-                        <div style="font-size:9px;font-weight:900;color:#60a5fa;letter-spacing:2.5px;text-transform:uppercase;">Análisis de desempeño</div>
+                        <div style="font-size:9px;font-weight:900;color:var(--nn-c-info,#60a5fa);letter-spacing:2.5px;text-transform:uppercase;">Análisis de desempeño</div>
                         <div style="font-size:16px;font-weight:900;color:#f1f5f9;">Reporte ejecutivo</div>
                     </div>
                     <button onclick="closeMonthlyReportModal()" style="width:34px;height:34px;border-radius:10px;background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);color:#94a3b8;font-size:14px;cursor:pointer;flex-shrink:0;">✕</button>
@@ -2123,7 +2123,7 @@
                         <div class="cfg-title-wrap">
                             <p class="cfg-eyebrow">
                                 <span id="cfg-header-biz">NelsonApp Pro</span>
-                                <span class="cfg-version" id="cfg-header-version">v3.9.23</span>
+                                <span class="cfg-version" id="cfg-header-version">v3.9.24</span>
                             </p>
                             <h3 class="cfg-h1">Configuración</h3>
                         </div>
@@ -2210,14 +2210,14 @@
                                 </div>
                             </div>
                             <div class="ios-toggle-wrap">
-                                <div><p style="font-size:14px;font-weight:500;color:#ebebf5;">🌓 Alto contraste</p><p style="font-size:11px;color:#8e8e93;">Mejora la visibilidad</p></div>
+                                <div><p style="font-size:14px;font-weight:500;color:#ebebf5;">🌓 Alto contraste</p><p style="font-size:11px;color:var(--nn-c-muted,#8e8e93);">Mejora la visibilidad</p></div>
                                 <label class="relative inline-flex items-center cursor-pointer">
                                     <input type="checkbox" id="high-contrast-toggle" class="sr-only peer" onchange="toggleHighContrast()">
                                     <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-purple-500"></div>
                                 </label>
                             </div>
                             <div class="ios-toggle-wrap">
-                                <div><p style="font-size:14px;font-weight:500;color:#ebebf5;">🌅 Tema automático</p><p style="font-size:11px;color:#8e8e93;">Claro de día · Oscuro de noche</p></div>
+                                <div><p style="font-size:14px;font-weight:500;color:#ebebf5;">🌅 Tema automático</p><p style="font-size:11px;color:var(--nn-c-muted,#8e8e93);">Claro de día · Oscuro de noche</p></div>
                                 <label class="relative inline-flex items-center cursor-pointer">
                                     <input type="checkbox" id="auto-theme-toggle" class="sr-only peer" onchange="saveAutoThemeConfig()">
                                     <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-orange-500"></div>
@@ -2256,7 +2256,7 @@
                                     <button onclick="setTallerBtnColor('red','#ef4444','#dc2626','#f87171')" class="ios-color-dot bg-red-500" data-color="red" title="Rojo"></button>
                                     <button onclick="setTallerBtnColor('cyan','#06b6d4','#0891b2','#22d3ee')" class="ios-color-dot bg-cyan-500" data-color="cyan" title="Cyan"></button>
                                 </div>
-                                <p style="font-size:10px;color:#8e8e93;margin-top:6px;">Cambia solo el color del botón en Taller</p>
+                                <p style="font-size:10px;color:var(--nn-c-muted,#8e8e93);margin-top:6px;">Cambia solo el color del botón en Taller</p>
                             </div>
                         </div>
                     </div>
@@ -2344,14 +2344,14 @@
                     <div id="cfg-notif" class="ios-body">
                         <div class="ios-body-inner space-y-0">
                             <div class="ios-toggle-wrap">
-                                <div><p style="font-size:14px;font-weight:500;color:#ebebf5;">🔊 Sonido al registrar</p><p style="font-size:11px;color:#8e8e93;">Beep al guardar orden o venta</p></div>
+                                <div><p style="font-size:14px;font-weight:500;color:#ebebf5;">🔊 Sonido al registrar</p><p style="font-size:11px;color:var(--nn-c-muted,#8e8e93);">Beep al guardar orden o venta</p></div>
                                 <label class="relative inline-flex items-center cursor-pointer">
                                     <input type="checkbox" id="config-sound" class="sr-only peer" onchange="saveSoundConfig()">
                                     <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-yellow-500"></div>
                                 </label>
                             </div>
                             <div class="ios-toggle-wrap">
-                                <div><p style="font-size:14px;font-weight:500;color:#ebebf5;">⚠️ Alerta garantías</p><p style="font-size:11px;color:#8e8e93;">Aviso antes de que venza</p></div>
+                                <div><p style="font-size:14px;font-weight:500;color:#ebebf5;">⚠️ Alerta garantías</p><p style="font-size:11px;color:var(--nn-c-muted,#8e8e93);">Aviso antes de que venza</p></div>
                                 <label class="relative inline-flex items-center cursor-pointer">
                                     <input type="checkbox" id="config-warranty-alert" class="sr-only peer" onchange="saveWarrantyAlertConfig()">
                                     <div class="w-11 h-6 bg-gray-700 rounded-full peer peer-checked:after:translate-x-full after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-yellow-500"></div>
@@ -2459,7 +2459,7 @@
                             <div>
                                 <span class="ios-input-label">Meta mensual</span>
                                 <div class="flex gap-2 items-center">
-                                    <span style="color:#8e8e93;font-weight:700;">$</span>
+                                    <span style="color:var(--nn-c-muted,#8e8e93);font-weight:700;">$</span>
                                     <input type="number" id="config-meta" placeholder="Ej: 5000000" class="flex-1 text-sm font-black text-emerald-400 text-center" min="0">
                                 </div>
                             </div>
@@ -2473,7 +2473,7 @@
                             <div style="border-top:1px solid rgba(255,255,255,0.06);padding-top:12px;">
                                 <span class="ios-input-label">Meta semanal</span>
                                 <div class="flex gap-2 items-center">
-                                    <span style="color:#8e8e93;font-weight:700;">$</span>
+                                    <span style="color:var(--nn-c-muted,#8e8e93);font-weight:700;">$</span>
                                     <input type="number" id="config-meta-semanal" placeholder="Ej: 1200000" class="flex-1 text-sm font-black text-cyan-400 text-center" min="0">
                                 </div>
                             </div>
@@ -2589,7 +2589,7 @@
 
                 <!-- ═══ DATOS Y RESPALDO ═══ -->
                 <p class="ios-group-label" style="margin-top:20px;">Datos y respaldo</p>
-                <p style="font-size:10.5px;color:#6b7280;margin:-6px 18px 6px;line-height:1.45;">Las acciones rápidas (Respaldar · Exportar · Importar) están arriba. Aquí gestionas la configuración y el almacenamiento.</p>
+                <p style="font-size:10.5px;color:var(--nn-c-muted,#6b7280);margin:-6px 18px 6px;line-height:1.45;">Las acciones rápidas (Respaldar · Exportar · Importar) están arriba. Aquí gestionas la configuración y el almacenamiento.</p>
                 <div class="ios-group">
                     <!-- Google Drive (configuración de cuenta) -->
                     <div class="ios-row" onclick="iosCfgToggle('cfg-drive',this)">
@@ -2604,14 +2604,14 @@
                         <div class="ios-body-inner space-y-3">
                             <div id="cfg-drive-info" style="background:#0d1a2e;border:1px solid rgba(59,130,246,0.18);border-radius:12px;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px;">
                                 <div style="min-width:0;flex:1;">
-                                    <p style="font-size:10px;font-weight:800;color:#60a5fa;letter-spacing:1px;text-transform:uppercase;margin:0;">Estado</p>
+                                    <p style="font-size:10px;font-weight:800;color:var(--nn-c-info,#60a5fa);letter-spacing:1px;text-transform:uppercase;margin:0;">Estado</p>
                                     <p id="cfg-drive-email" style="font-size:12px;font-weight:600;color:#cbd5e1;margin:3px 0 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">No conectado</p>
                                 </div>
                                 <button id="cfg-drive-btn" onclick="cfgDriveToggle()" style="background:linear-gradient(135deg,#1d4ed8,#3b82f6);color:white;padding:8px 14px;border-radius:10px;font-size:10px;font-weight:900;letter-spacing:1px;text-transform:uppercase;border:none;cursor:pointer;white-space:nowrap;">Conectar</button>
                             </div>
                             <button onclick="cfgDriveRestore()" style="width:100%;background:#0d1a2e;border:1px solid #1d4ed8;color:#60a5fa;padding:11px;border-radius:10px;font-size:11px;font-weight:800;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;letter-spacing:0.5px;">📥 Restaurar desde Drive</button>
-                            <p id="cfg-drive-last" style="font-size:10.5px;color:#6b7280;text-align:center;margin:4px 0 0;font-weight:600;">Sin respaldos aún</p>
-                            <p style="font-size:10px;color:#6b7280;text-align:center;margin:0;line-height:1.4;">Para subir manual, usa "Respaldar" arriba ↑</p>
+                            <p id="cfg-drive-last" style="font-size:10.5px;color:var(--nn-c-muted,#6b7280);text-align:center;margin:4px 0 0;font-weight:600;">Sin respaldos aún</p>
+                            <p style="font-size:10px;color:var(--nn-c-muted,#6b7280);text-align:center;margin:0;line-height:1.4;">Para subir manual, usa "Respaldar" arriba ↑</p>
                         </div>
                     </div>
                     <!-- Respaldo automático -->
@@ -2633,7 +2633,7 @@
                                 <option value="48">Cada 48 horas</option>
                                 <option value="168">Semanal</option>
                             </select>
-                            <p style="font-size:10.5px;color:#8e8e93;line-height:1.5;margin:0;">Se ejecuta silenciosamente cuando la app está abierta y tienes Drive conectado.</p>
+                            <p style="font-size:10.5px;color:var(--nn-c-muted,#8e8e93);line-height:1.5;margin:0;">Se ejecuta silenciosamente cuando la app está abierta y tienes Drive conectado.</p>
                             <button onclick="saveBackupInterval()" class="ios-save-btn" style="background:#06b6d4;color:#000;">💾 Aplicar</button>
                         </div>
                     </div>
@@ -2650,7 +2650,7 @@
                         <div class="ios-body-inner space-y-3">
                             <div id="cfg-storage-bars" style="display:flex;flex-direction:column;gap:8px;"></div>
                             <div style="display:flex;align-items:center;justify-content:space-between;padding-top:8px;border-top:1px solid rgba(255,255,255,0.06);">
-                                <span style="font-size:11px;font-weight:700;color:#8e8e93;text-transform:uppercase;letter-spacing:0.5px;">Total</span>
+                                <span style="font-size:11px;font-weight:700;color:var(--nn-c-muted,#8e8e93);text-transform:uppercase;letter-spacing:0.5px;">Total</span>
                                 <span id="cfg-storage-total" style="font-size:13px;font-weight:900;color:#f5f5f7;">— KB</span>
                             </div>
                             <button onclick="cfgRefreshStorage()" class="ios-save-btn" style="background:#374151;color:#e5e7eb;">🔄 Recalcular</button>
@@ -2668,9 +2668,9 @@
                     <div id="cfg-mantenimiento" class="ios-body">
                         <div class="ios-body-inner space-y-2">
                             <button onclick="cfgPurgeStockHistory()" class="ios-danger-btn" style="background:rgba(245,158,11,0.12);color:#fbbf24;border:1px solid rgba(245,158,11,0.25);">📦 Compactar historial de stock</button>
-                            <p style="font-size:10.5px;color:#6b7280;text-align:center;margin:-2px 0 6px;line-height:1.4;">Elimina movimientos de inventario de más de 6 meses.</p>
+                            <p style="font-size:10.5px;color:var(--nn-c-muted,#6b7280);text-align:center;margin:-2px 0 6px;line-height:1.4;">Elimina movimientos de inventario de más de 6 meses.</p>
                             <button onclick="cfgPurgeOrphans()" class="ios-danger-btn" style="background:rgba(139,92,246,0.12);color:#c4b5fd;border:1px solid rgba(139,92,246,0.25);">🧽 Limpiar clientes sin órdenes</button>
-                            <p style="font-size:10.5px;color:#6b7280;text-align:center;margin:-2px 0 6px;line-height:1.4;">Quita clientes sin órdenes ni ventas registradas.</p>
+                            <p style="font-size:10.5px;color:var(--nn-c-muted,#6b7280);text-align:center;margin:-2px 0 6px;line-height:1.4;">Quita clientes sin órdenes ni ventas registradas.</p>
                         </div>
                     </div>
                 </div>
@@ -2706,7 +2706,7 @@
                         <div class="ios-body-inner space-y-2">
                             <button onclick="resetTutorial()" class="ios-danger-btn" style="background:rgba(255,214,10,0.12);color:#ffd60a;border:1px solid rgba(255,214,10,0.25);">🔄 Restablecer tutorial</button>
                             <button onclick="factoryReset()" class="ios-danger-btn" style="background:rgba(255,55,95,0.15);color:#ff375f;border:1px solid rgba(255,55,95,0.3);">⚠️ Restablecer fábrica</button>
-                            <p style="font-size:11px;color:#6b7280;text-align:center;margin-top:4px;line-height:1.5;">Borra TODOS los datos. PIN y configuración se mantienen.</p>
+                            <p style="font-size:11px;color:var(--nn-c-muted,#6b7280);text-align:center;margin-top:4px;line-height:1.5;">Borra TODOS los datos. PIN y configuración se mantienen.</p>
                         </div>
                     </div>
                 </div>
@@ -2880,11 +2880,11 @@
             <!-- Score bar -->
             <div id="health-score-wrap" style="padding:16px 20px;border-bottom:1px solid rgba(255,255,255,0.06);display:flex;align-items:center;gap:16px;flex-shrink:0;">
                 <div id="health-score-ring" class="health-score-ring" style="background:rgba(255,255,255,0.04);border:3px solid #10b981;">
-                    <span id="health-score-num" style="font-size:20px;font-weight:900;color:#10b981;">—</span>
+                    <span id="health-score-num" style="font-size:20px;font-weight:900;color:var(--nn-c-ok,#10b981);">—</span>
                 </div>
                 <div style="flex:1;">
                     <p id="health-score-label" style="font-size:14px;font-weight:900;color:#e8eaf6;margin:0 0 4px;">Analizando…</p>
-                    <p id="health-score-sub" style="font-size:11px;color:#6b7a99;margin:0;line-height:1.4;"></p>
+                    <p id="health-score-sub" style="font-size:11px;color:var(--nn-c-muted,#6b7a99);margin:0;line-height:1.4;"></p>
                 </div>
             </div>
             <!-- Items scroll -->
@@ -2952,7 +2952,7 @@
             <!-- Pantalla de configuración inicial -->
             <div id="nia-setup">
                 <h3>👋 ¡Hola Luis! Configuremos tu asistente</h3>
-                <p>Nelson IA usa <strong style="color:#fb923c;">Google Gemini 2.5 Flash</strong>, que es <strong style="color:#10b981;">100% gratis</strong> (hasta 500 consultas al día y 10 por minuto). Solo necesitas una llave API, que se obtiene en 2 minutos.</p>
+                <p>Nelson IA usa <strong style="color:var(--nn-c-accent,#fb923c);">Google Gemini 2.5 Flash</strong>, que es <strong style="color:var(--nn-c-ok,#10b981);">100% gratis</strong> (hasta 500 consultas al día y 10 por minuto). Solo necesitas una llave API, que se obtiene en 2 minutos.</p>
 
                 <div class="nia-step">
                     <div class="nia-step-num">1</div>
@@ -2970,7 +2970,7 @@
                 <input type="password" id="nia-api-key-input" placeholder="AIzaSy..." autocomplete="off" spellcheck="false">
                 <button id="nia-save-key" onclick="niaSaveKey()">✓ Guardar y activar</button>
 
-                <p style="font-size:11px;color:#64748b;text-align:center;margin-top:4px;">🔒 Tu llave queda solo en este dispositivo. Nunca sale de aquí.</p>
+                <p style="font-size:11px;color:var(--nn-c-muted,#64748b);text-align:center;margin-top:4px;">🔒 Tu llave queda solo en este dispositivo. Nunca sale de aquí.</p>
             </div>
 
             <!-- Área de chat -->
