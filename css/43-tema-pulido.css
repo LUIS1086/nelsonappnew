@@ -1,0 +1,317 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Nelson App Pro · css/43-tema-pulido.css   (v3.9.24 · solo index.html · se carga la ÚLTIMA)
+   Pulido de tema claro/oscuro. Solo CSS: no toca funciones, IDs ni eventos.
+   Medido con tools/contraste.py (texto visible, 8 órdenes de ejemplo, todas las ventanas).
+   Las exclusiones :not(#…-printable *) mantienen las impresiones/recibos siempre en blanco.
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* ── 1. Oscuro: tres niveles de superficie (profundidad sin volver a degradados) ──────────
+      fondo (--nn-bg) < tarjeta/ventana (--nn-surface) < campos y fichas (--nn-surface-2) < hover/avisos (--nn-surface-3) */
+html:not([data-theme="light"]) {
+  --nn-surface:   #131726;
+  --nn-surface-2: #1a1f30;
+  --nn-surface-3: #242a41;
+  --nn-line:      rgba(255, 255, 255, .08);
+}
+html:not([data-theme="light"]) .card, html:not([data-theme="light"]) .quick-action {
+  border-color: var(--nn-line) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 6px 18px rgba(0, 0, 0, .26) !important;
+}
+html:not([data-theme="light"]) .modal-custom > div:first-child {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .07), 0 -10px 44px rgba(0, 0, 0, .5) !important;
+  border-color: var(--nn-line-2) !important;
+}
+html:not([data-theme="light"]) .suggestion-box, html:not([data-theme="light"]) .nn-toast { background: var(--nn-surface-3) !important; }
+html:not([data-theme="light"]) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):hover,
+html:not([data-theme="light"]) textarea:hover, html:not([data-theme="light"]) select:hover { border-color: var(--nn-line-2) !important; }
+
+/* ── 2. Insignias de aviso (rojo / naranja con número blanco) ≥ 4,5:1 en ambos temas ─────── */
+.nav-badge { background: var(--nn-btn-badge) !important; color: #fff !important; }
+.nav-badge.warn { background: var(--nn-btn-badge-warn) !important; color: #fff !important; }
+
+/* ── 3. Botones de color sólido: relleno un poco más profundo + texto blanco (≥ 4,5:1) ────── */
+
+html:not([data-theme="light"]) [class*="bg-yellow-600"]:not([class*="bg-yellow-600/"]):not(#_a):not(#_b), html[data-theme="light"] [class*="bg-yellow-600"]:not([class*="bg-yellow-600/"]):not(#_a):not(#_b) { background-color: var(--nn-btn-amber) !important; color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-amber-600"]:not([class*="bg-amber-600/"]):not(#_a):not(#_b), html[data-theme="light"] [class*="bg-amber-600"]:not([class*="bg-amber-600/"]):not(#_a):not(#_b) { background-color: var(--nn-btn-amber) !important; color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-cyan-600"]:not([class*="bg-cyan-600/"]):not(#_a):not(#_b), html[data-theme="light"] [class*="bg-cyan-600"]:not([class*="bg-cyan-600/"]):not(#_a):not(#_b) { background-color: var(--nn-btn-cyan) !important; color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-teal-600"]:not([class*="bg-teal-600/"]):not(#_a):not(#_b), html[data-theme="light"] [class*="bg-teal-600"]:not([class*="bg-teal-600/"]):not(#_a):not(#_b) { background-color: var(--nn-btn-teal) !important; color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-emerald-600"]:not([class*="bg-emerald-600/"]):not(#_a):not(#_b), html[data-theme="light"] [class*="bg-emerald-600"]:not([class*="bg-emerald-600/"]):not(#_a):not(#_b) { background-color: var(--nn-btn-emerald) !important; color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-green-600"]:not([class*="bg-green-600/"]):not(#_a):not(#_b), html[data-theme="light"] [class*="bg-green-600"]:not([class*="bg-green-600/"]):not(#_a):not(#_b) { background-color: var(--nn-btn-emerald) !important; color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-rose-600"]:not([class*="bg-rose-600/"]):not(#_a):not(#_b), html[data-theme="light"] [class*="bg-rose-600"]:not([class*="bg-rose-600/"]):not(#_a):not(#_b) { background-color: var(--nn-btn-rose) !important; color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-red-600"]:not([class*="bg-red-600/"]):not(#_a):not(#_b), html[data-theme="light"] [class*="bg-red-600"]:not([class*="bg-red-600/"]):not(#_a):not(#_b) { background-color: var(--nn-btn-rose) !important; color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-blue-600"]:not([class*="bg-blue-600/"]):not(#_a):not(#_b), html[data-theme="light"] [class*="bg-blue-600"]:not([class*="bg-blue-600/"]):not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-purple-600"]:not([class*="bg-purple-600/"]):not(#_a):not(#_b), html[data-theme="light"] [class*="bg-purple-600"]:not([class*="bg-purple-600/"]):not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-sky-600"]:not([class*="bg-sky-600/"]):not(#_a):not(#_b), html[data-theme="light"] [class*="bg-sky-600"]:not([class*="bg-sky-600/"]):not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-indigo-600"]:not([class*="bg-indigo-600/"]):not(#_a):not(#_b), html[data-theme="light"] [class*="bg-indigo-600"]:not([class*="bg-indigo-600/"]):not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-violet-600"]:not([class*="bg-violet-600/"]):not(#_a):not(#_b), html[data-theme="light"] [class*="bg-violet-600"]:not([class*="bg-violet-600/"]):not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-pink-600"]:not([class*="bg-pink-600/"]):not(#_a):not(#_b), html[data-theme="light"] [class*="bg-pink-600"]:not([class*="bg-pink-600/"]):not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-fuchsia-600"]:not([class*="bg-fuchsia-600/"]):not(#_a):not(#_b), html[data-theme="light"] [class*="bg-fuchsia-600"]:not([class*="bg-fuchsia-600/"]):not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-lime-600"]:not([class*="bg-lime-600/"]):not(#_a):not(#_b), html[data-theme="light"] [class*="bg-lime-600"]:not([class*="bg-lime-600/"]):not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-yellow-600"]:not([class*="bg-yellow-600/"]) .text-white:not(#_a):not(#_b), html[data-theme="light"] [class*="bg-yellow-600"]:not([class*="bg-yellow-600/"]) .text-white:not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-amber-600"]:not([class*="bg-amber-600/"]) .text-white:not(#_a):not(#_b), html[data-theme="light"] [class*="bg-amber-600"]:not([class*="bg-amber-600/"]) .text-white:not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-cyan-600"]:not([class*="bg-cyan-600/"]) .text-white:not(#_a):not(#_b), html[data-theme="light"] [class*="bg-cyan-600"]:not([class*="bg-cyan-600/"]) .text-white:not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-teal-600"]:not([class*="bg-teal-600/"]) .text-white:not(#_a):not(#_b), html[data-theme="light"] [class*="bg-teal-600"]:not([class*="bg-teal-600/"]) .text-white:not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-emerald-600"]:not([class*="bg-emerald-600/"]) .text-white:not(#_a):not(#_b), html[data-theme="light"] [class*="bg-emerald-600"]:not([class*="bg-emerald-600/"]) .text-white:not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-green-600"]:not([class*="bg-green-600/"]) .text-white:not(#_a):not(#_b), html[data-theme="light"] [class*="bg-green-600"]:not([class*="bg-green-600/"]) .text-white:not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-rose-600"]:not([class*="bg-rose-600/"]) .text-white:not(#_a):not(#_b), html[data-theme="light"] [class*="bg-rose-600"]:not([class*="bg-rose-600/"]) .text-white:not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-red-600"]:not([class*="bg-red-600/"]) .text-white:not(#_a):not(#_b), html[data-theme="light"] [class*="bg-red-600"]:not([class*="bg-red-600/"]) .text-white:not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-blue-600"]:not([class*="bg-blue-600/"]) .text-white:not(#_a):not(#_b), html[data-theme="light"] [class*="bg-blue-600"]:not([class*="bg-blue-600/"]) .text-white:not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-purple-600"]:not([class*="bg-purple-600/"]) .text-white:not(#_a):not(#_b), html[data-theme="light"] [class*="bg-purple-600"]:not([class*="bg-purple-600/"]) .text-white:not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-sky-600"]:not([class*="bg-sky-600/"]) .text-white:not(#_a):not(#_b), html[data-theme="light"] [class*="bg-sky-600"]:not([class*="bg-sky-600/"]) .text-white:not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-indigo-600"]:not([class*="bg-indigo-600/"]) .text-white:not(#_a):not(#_b), html[data-theme="light"] [class*="bg-indigo-600"]:not([class*="bg-indigo-600/"]) .text-white:not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-violet-600"]:not([class*="bg-violet-600/"]) .text-white:not(#_a):not(#_b), html[data-theme="light"] [class*="bg-violet-600"]:not([class*="bg-violet-600/"]) .text-white:not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-pink-600"]:not([class*="bg-pink-600/"]) .text-white:not(#_a):not(#_b), html[data-theme="light"] [class*="bg-pink-600"]:not([class*="bg-pink-600/"]) .text-white:not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-fuchsia-600"]:not([class*="bg-fuchsia-600/"]) .text-white:not(#_a):not(#_b), html[data-theme="light"] [class*="bg-fuchsia-600"]:not([class*="bg-fuchsia-600/"]) .text-white:not(#_a):not(#_b) { color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-lime-600"]:not([class*="bg-lime-600/"]) .text-white:not(#_a):not(#_b), html[data-theme="light"] [class*="bg-lime-600"]:not([class*="bg-lime-600/"]) .text-white:not(#_a):not(#_b) { color: #fff !important; }
+/* Botones del color de acento / del botón elegido en Configuración: se oscurecen un 32 % solo para el texto blanco, siguen el color que elijas */
+
+.nn-empty-btn, .nv-banner .nv-ok { background: #c2410c !important; background: color-mix(in srgb, var(--accent, #f97316) 68%, #000) !important; color: #fff !important; }
+.st-step-add, .rx-cta, .st-hbtn-main { background: #c2410c !important; background: color-mix(in srgb, var(--taller-btn-primary, #f97316) 68%, #000) !important; color: #fff !important; }
+html:not([data-theme="light"]) [class*="bg-orange-600"]:not([class*="bg-orange-600/"]):not(#_a):not(#_b) { background-color: #c2410c !important; background-color: color-mix(in srgb, var(--accent, #f97316) 68%, #000) !important; color: #fff !important; }
+html[data-theme="light"] [class*="bg-orange-600"]:not([class*="bg-orange-600/"]):not(#_a):not(#_b) { background-color: #c2410c !important; background-color: color-mix(in srgb, var(--accent, #f97316) 68%, #000) !important; color: #fff !important; }
+
+.rx-cta span, .nn-empty-btn span { color: #fff !important; }
+.st-order { color: var(--nn-c-accent) !important; }
+.st-sum-low { color: var(--nn-c-warn) !important; }
+.st-sum-out, .cj-neto.cj-neg { color: var(--nn-c-danger) !important; }
+
+/* ── 4. Texto secundario: grises de Tailwind y de estilos en línea → tokens ───────────────── */
+
+html:not([data-theme="light"]) .text-slate-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-muted) !important; }
+html:not([data-theme="light"]) .text-gray-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-muted) !important; }
+html:not([data-theme="light"]) .text-slate-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-faint) !important; }
+html:not([data-theme="light"]) .text-gray-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-faint) !important; }
+html:not([data-theme="light"]) .text-slate-700:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-faint) !important; }
+html:not([data-theme="light"]) .text-gray-700:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-faint) !important; }
+html:not([data-theme="light"]) [style*="color:#64748b"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-muted) !important; }
+html:not([data-theme="light"]) [style*="color: #64748b"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-muted) !important; }
+html:not([data-theme="light"]) [style*="color:#6b7280"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-muted) !important; }
+html:not([data-theme="light"]) [style*="color: #6b7280"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-muted) !important; }
+html:not([data-theme="light"]) [style*="color:#475569"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-muted) !important; }
+html:not([data-theme="light"]) [style*="color: #475569"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-muted) !important; }
+html:not([data-theme="light"]) [style*="color:#6b7a99"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-muted) !important; }
+html:not([data-theme="light"]) [style*="color: #6b7a99"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-muted) !important; }
+html:not([data-theme="light"]) [style*="color:#3a4a6a"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-muted) !important; }
+html:not([data-theme="light"]) [style*="color: #3a4a6a"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-muted) !important; }
+html:not([data-theme="light"]) [style*="color:#2a3a55"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-muted) !important; }
+html:not([data-theme="light"]) [style*="color: #2a3a55"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-muted) !important; }
+html:not([data-theme="light"]) [style*="color:#4a5a7a"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-muted) !important; }
+html:not([data-theme="light"]) [style*="color: #4a5a7a"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *) { color: var(--nn-c-muted) !important; }
+html[data-theme="light"] .text-slate-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-muted) !important; }
+html[data-theme="light"] .text-gray-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-muted) !important; }
+html[data-theme="light"] .text-slate-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-muted) !important; }
+html[data-theme="light"] .text-gray-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-muted) !important; }
+html[data-theme="light"] [style*="color:#64748b"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-muted) !important; }
+html[data-theme="light"] [style*="color: #64748b"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-muted) !important; }
+html[data-theme="light"] [style*="color:#6b7280"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-muted) !important; }
+html[data-theme="light"] [style*="color: #6b7280"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-muted) !important; }
+html[data-theme="light"] [style*="color:#6b7a99"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-muted) !important; }
+html[data-theme="light"] [style*="color: #6b7a99"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-muted) !important; }
+html[data-theme="light"] [style*="color:#9ca3af"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-muted) !important; }
+html[data-theme="light"] [style*="color: #9ca3af"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-muted) !important; }
+html[data-theme="light"] [style*="color:#94a3b8"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-muted) !important; }
+html[data-theme="light"] [style*="color: #94a3b8"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-muted) !important; }
+/* Paneles oscuros dentro del modo claro (cámara de fotos): el texto gris debe ser claro, no oscuro */
+html[data-theme="light"] #modal-delivery-photos .text-slate-400, html[data-theme="light"] #modal-delivery-photos .text-slate-500, html[data-theme="light"] #modal-delivery-photos [class*="text-slate"] { color: #a9b2c3 !important; }
+
+/* ── 5. Claro: textos de color de Tailwind (200–600) → versión oscura de su familia ─────── */
+html[data-theme="light"] .text-red-200:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-red-300:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-red-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-red-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-red-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-rose-200:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-rose-300:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-rose-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-rose-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-rose-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-danger) !important; }
+html[data-theme="light"] .text-orange-200:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-orange-300:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-orange-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-orange-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-orange-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-accent) !important; }
+html[data-theme="light"] .text-amber-200:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-amber-300:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-amber-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-amber-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-amber-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-yellow-200:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-yellow-300:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-yellow-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-yellow-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-yellow-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-lime-200:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-lime-300:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-lime-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-lime-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-lime-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-warn) !important; }
+html[data-theme="light"] .text-green-200:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-green-300:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-green-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-green-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-green-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-emerald-200:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-emerald-300:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-emerald-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-emerald-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-emerald-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-teal-200:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-teal-300:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-teal-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-teal-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-teal-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-ok) !important; }
+html[data-theme="light"] .text-cyan-200:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-cyan-300:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-cyan-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-cyan-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-cyan-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-sky-200:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-sky-300:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-sky-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-sky-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-sky-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-blue-200:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-blue-300:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-blue-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-blue-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-blue-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-indigo-200:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-indigo-300:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-indigo-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-indigo-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-indigo-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-info) !important; }
+html[data-theme="light"] .text-violet-200:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-violet-300:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-violet-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-violet-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-violet-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-purple-200:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-purple-300:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-purple-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-purple-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-purple-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-fuchsia-200:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-fuchsia-300:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-fuchsia-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-fuchsia-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-fuchsia-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-pink-200:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-pink-300:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-pink-400:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-pink-500:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a),
+html[data-theme="light"] .text-pink-600:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-violet) !important; }
+
+/* ── 6. Claro: chips y badges con texto que se perdía sobre su fondo ──────────────────────── */
+html[data-theme="light"] .deadline-ok { color: var(--nn-c-ok) !important; }
+html[data-theme="light"] .deadline-warn { color: var(--nn-c-warn) !important; }
+html[data-theme="light"] .deadline-today { color: var(--nn-c-accent) !important; }
+html[data-theme="light"] .deadline-late { color: var(--nn-c-danger) !important; }
+html[data-theme="light"] .garantia-badge { color: var(--nn-c-accent) !important; }
+html[data-theme="light"] .export-range-chip.active { color: var(--nn-c-accent) !important; }
+html[data-theme="light"] .export-opt-count-label, html[data-theme="light"] .export-opt-count-label + *, html[data-theme="light"] [class*="export-opt-count"] { color: var(--nn-c-warn) !important; }
+html[data-theme="light"] .export-section-label, html[data-theme="light"] .parts-sum-hint, html[data-theme="light"] #modal-config .ios-group-label, html[data-theme="light"] #modal-config .cfg-version { color: var(--nn-c-muted) !important; }
+html[data-theme="light"] #modal-config p[style*="color"], html[data-theme="light"] #modal-config .text-\[10px\] { color: var(--nn-c-muted) !important; }
+html[data-theme="light"] .garantias-kpi-val[style] { color: inherit; }
+html[data-theme="light"] #gar-kpi-activas { color: var(--nn-c-ok) !important; }
+html[data-theme="light"] #gar-kpi-porvencer { color: var(--nn-c-warn) !important; }
+html[data-theme="light"] #gar-kpi-vencidas { color: var(--nn-c-danger) !important; }
+
+
+/* ── 7. Botones que perdían o mezclaban su fondo (reglas con #id o degradado anulado en claro) ── */
+#btn-registrar-entrada { background: #c2410c !important; background: color-mix(in srgb, var(--taller-btn-primary, #f97316) 68%, #000) !important; color: #fff !important; box-shadow: 0 8px 20px var(--taller-btn-shadow, rgba(204, 74, 14, .25)) !important; }
+#btn-registrar-entrada span, #btn-registrar-entrada svg { color: #fff !important; }
+html #pe-apply-btn:not(#_a):not(#_b) { background: #c2410c !important; background: color-mix(in srgb, var(--accent, #f97316) 68%, #000) !important; color: #fff !important; }
+html .parts-btn-save:not(#_a):not(#_b) { background: var(--nn-btn-cyan) !important; color: #fff !important; }
+html .parts-btn-save:not(#_a):not(#_b) span { color: #fff !important; }
+
+
+/* ── 8. Claro: colores en línea de las pantallas que dibuja el JS (chips de estado, avisos) → tokens ── */
+html[data-theme="light"] [style*="color:#fb923c"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-accent) !important; }
+html[data-theme="light"] [style*="color: #fb923c"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-accent) !important; }
+html[data-theme="light"] [style*="color:#fdba74"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-accent) !important; }
+html[data-theme="light"] [style*="color: #fdba74"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-accent) !important; }
+html[data-theme="light"] [style*="color:#f97316"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-accent) !important; }
+html[data-theme="light"] [style*="color: #f97316"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-accent) !important; }
+html[data-theme="light"] [style*="color:#ff6b1a"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-accent) !important; }
+html[data-theme="light"] [style*="color: #ff6b1a"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-accent) !important; }
+html[data-theme="light"] [style*="color:#10b981"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-ok) !important; }
+html[data-theme="light"] [style*="color: #10b981"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-ok) !important; }
+html[data-theme="light"] [style*="color:#34d399"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-ok) !important; }
+html[data-theme="light"] [style*="color: #34d399"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-ok) !important; }
+html[data-theme="light"] [style*="color:#4ade80"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-ok) !important; }
+html[data-theme="light"] [style*="color: #4ade80"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-ok) !important; }
+html[data-theme="light"] [style*="color:#6ee7b7"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-ok) !important; }
+html[data-theme="light"] [style*="color: #6ee7b7"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-ok) !important; }
+html[data-theme="light"] [style*="color:#86efac"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-ok) !important; }
+html[data-theme="light"] [style*="color: #86efac"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-ok) !important; }
+html[data-theme="light"] [style*="color:#f59e0b"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-warn) !important; }
+html[data-theme="light"] [style*="color: #f59e0b"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-warn) !important; }
+html[data-theme="light"] [style*="color:#fbbf24"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-warn) !important; }
+html[data-theme="light"] [style*="color: #fbbf24"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-warn) !important; }
+html[data-theme="light"] [style*="color:#fcd34d"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-warn) !important; }
+html[data-theme="light"] [style*="color: #fcd34d"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-warn) !important; }
+html[data-theme="light"] [style*="color:#fde68a"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-warn) !important; }
+html[data-theme="light"] [style*="color: #fde68a"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-warn) !important; }
+html[data-theme="light"] [style*="color:#60a5fa"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-info) !important; }
+html[data-theme="light"] [style*="color: #60a5fa"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-info) !important; }
+html[data-theme="light"] [style*="color:#93c5fd"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-info) !important; }
+html[data-theme="light"] [style*="color: #93c5fd"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-info) !important; }
+html[data-theme="light"] [style*="color:#7dd3fc"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-info) !important; }
+html[data-theme="light"] [style*="color: #7dd3fc"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-info) !important; }
+html[data-theme="light"] [style*="color:#22d3ee"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-info) !important; }
+html[data-theme="light"] [style*="color: #22d3ee"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-info) !important; }
+html[data-theme="light"] [style*="color:#f87171"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-danger) !important; }
+html[data-theme="light"] [style*="color: #f87171"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-danger) !important; }
+html[data-theme="light"] [style*="color:#fb7185"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-danger) !important; }
+html[data-theme="light"] [style*="color: #fb7185"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-danger) !important; }
+html[data-theme="light"] [style*="color:#fda4af"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-danger) !important; }
+html[data-theme="light"] [style*="color: #fda4af"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-danger) !important; }
+html[data-theme="light"] [style*="color:#a78bfa"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-violet) !important; }
+html[data-theme="light"] [style*="color: #a78bfa"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-violet) !important; }
+html[data-theme="light"] [style*="color:#c4b5fd"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-violet) !important; }
+html[data-theme="light"] [style*="color: #c4b5fd"]:not(#monthly-report-printable *):not(#invoice-printable *):not(#qr-label-card *):not(#ticket-mov-content *):not(#modal-fotos *):not(#modal-delivery-photos *):not(#modal-qr-scanner *):not(#_a) { color: var(--nn-c-violet) !important; }
+
+/* ── 9. Más botones con fondo propio que en claro quedaban blancos o mezclados ──────────────── */
+html #parts-btn-save-count:not(#_a):not(#_b):not(#_c) { background: rgba(0, 0, 0, .25) !important; color: #fff !important; }
+html .cj-cta:not(#_a):not(#_b), html #v-new-sale-btn:not(#_a):not(#_b) { background: #c2410c !important; background: color-mix(in srgb, var(--taller-btn-primary, #f97316) 68%, #000) !important; color: #fff !important; }
+html .cj-cta span:not(#_a):not(#_b) { color: #fff !important; }
+html #desktop-topbar-right .nn-topbar-primary:not(#_a), html #desktop-topbar-right button#topbar-primary-action:not(#_a) { background: #c2410c !important; background: color-mix(in srgb, var(--accent, #f97316) 68%, #000) !important; color: #fff !important; }
+html[data-theme="light"] .export-opt-count *:not(#_a):not(#_b) { color: var(--nn-c-warn) !important; }
+
+/* ── 10. Paneles que son SIEMPRE oscuros (cámara, fotos, escáner): en modo claro su texto sigue claro ── */
+html[data-theme="light"] #modal-fotos [class*="text-orange"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #fdba74 !important; }
+html[data-theme="light"] #modal-fotos [class*="text-amber"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #fcd34d !important; }
+html[data-theme="light"] #modal-fotos [class*="text-yellow"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #fcd34d !important; }
+html[data-theme="light"] #modal-fotos [class*="text-rose"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #fda4af !important; }
+html[data-theme="light"] #modal-fotos [class*="text-red"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #fca5a5 !important; }
+html[data-theme="light"] #modal-fotos [class*="text-emerald"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #6ee7b7 !important; }
+html[data-theme="light"] #modal-fotos [class*="text-green"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #86efac !important; }
+html[data-theme="light"] #modal-fotos [class*="text-sky"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #7dd3fc !important; }
+html[data-theme="light"] #modal-fotos [class*="text-blue"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #93c5fd !important; }
+html[data-theme="light"] #modal-fotos [class*="text-cyan"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #67e8f9 !important; }
+html[data-theme="light"] #modal-fotos [class*="text-slate"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #a9b2c3 !important; }
+html[data-theme="light"] #modal-fotos [class*="text-gray"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #a9b2c3 !important; }
+html[data-theme="light"] #modal-delivery-photos [class*="text-orange"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #fdba74 !important; }
+html[data-theme="light"] #modal-delivery-photos [class*="text-amber"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #fcd34d !important; }
+html[data-theme="light"] #modal-delivery-photos [class*="text-yellow"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #fcd34d !important; }
+html[data-theme="light"] #modal-delivery-photos [class*="text-rose"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #fda4af !important; }
+html[data-theme="light"] #modal-delivery-photos [class*="text-red"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #fca5a5 !important; }
+html[data-theme="light"] #modal-delivery-photos [class*="text-emerald"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #6ee7b7 !important; }
+html[data-theme="light"] #modal-delivery-photos [class*="text-green"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #86efac !important; }
+html[data-theme="light"] #modal-delivery-photos [class*="text-sky"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #7dd3fc !important; }
+html[data-theme="light"] #modal-delivery-photos [class*="text-blue"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #93c5fd !important; }
+html[data-theme="light"] #modal-delivery-photos [class*="text-cyan"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #67e8f9 !important; }
+html[data-theme="light"] #modal-delivery-photos [class*="text-slate"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #a9b2c3 !important; }
+html[data-theme="light"] #modal-delivery-photos [class*="text-gray"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #a9b2c3 !important; }
+html[data-theme="light"] #modal-qr-scanner [class*="text-orange"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #fdba74 !important; }
+html[data-theme="light"] #modal-qr-scanner [class*="text-amber"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #fcd34d !important; }
+html[data-theme="light"] #modal-qr-scanner [class*="text-yellow"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #fcd34d !important; }
+html[data-theme="light"] #modal-qr-scanner [class*="text-rose"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #fda4af !important; }
+html[data-theme="light"] #modal-qr-scanner [class*="text-red"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #fca5a5 !important; }
+html[data-theme="light"] #modal-qr-scanner [class*="text-emerald"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #6ee7b7 !important; }
+html[data-theme="light"] #modal-qr-scanner [class*="text-green"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #86efac !important; }
+html[data-theme="light"] #modal-qr-scanner [class*="text-sky"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #7dd3fc !important; }
+html[data-theme="light"] #modal-qr-scanner [class*="text-blue"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #93c5fd !important; }
+html[data-theme="light"] #modal-qr-scanner [class*="text-cyan"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #67e8f9 !important; }
+html[data-theme="light"] #modal-qr-scanner [class*="text-slate"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #a9b2c3 !important; }
+html[data-theme="light"] #modal-qr-scanner [class*="text-gray"]:not([class*="bg-"]):not(#_a):not(#_b):not(#_c):not(#_d) { color: #a9b2c3 !important; }

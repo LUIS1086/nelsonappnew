@@ -1,0 +1,15 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Nelson App Pro · css/dashboard-tema.css   (v3.9.24 · solo dashboard.html)
+   Contraste AA en el dashboard. Cambia solo las variables de color del tema; no toca estructura.
+   ══════════════════════════════════════════════════════════════════════ */
+body.light-mode {
+  --text3: rgba(60, 60, 67, .76);
+  --accent: #b04100;  --accent-glow: rgba(176, 65, 0, .14);  --accent-dim: rgba(176, 65, 0, .10);
+  --green:  #136f34;
+  --red:    #c01f17;
+  --amber:  #8f4e00;
+  --blue:   #0058b8;
+  --violet: #7a38b8;
+}
+body:not(.light-mode) { --red: #ff6961; }
+.nav-badge, .bnav-badge { background: var(--nn-btn-badge) !important; color: #fff !important; }

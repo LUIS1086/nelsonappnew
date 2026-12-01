@@ -1,0 +1,54 @@
+/* ══════════════════════════════════════════════════════════════════════
+   Nelson App Pro · css/42-tema-tokens.css   (v3.9.24 · compartido: index + dashboard)
+   UNA sola fuente de verdad para los colores de TEXTO y de ESTADO en claro y oscuro.
+
+   CÓMO USARLO (de aquí en adelante, en lugar de escribir un #hex en el HTML o en un JS):
+     color: var(--nn-c-muted)    texto secundario        color: var(--nn-c-ok)      positivo / pagado
+     color: var(--nn-c-faint)    texto terciario         color: var(--nn-c-warn)    atención / por vencer
+     color: var(--nn-c-accent)   naranja de marca        color: var(--nn-c-danger)  error / vencido
+     color: var(--nn-c-info)     informativo             color: var(--nn-c-violet)  especial
+   Cada token ya trae un valor que cumple WCAG AA (≥ 4,5:1) sobre las superficies de SU tema, así que
+   el mismo elemento se lee bien en claro y en oscuro sin reglas extra.
+   El tema lo marca <html data-theme="light|dark"> (index y dashboard comparten el mismo atributo).
+   ══════════════════════════════════════════════════════════════════════ */
+
+/* Colores sólidos de botones que llevan texto blanco (todos ≥ 4,5:1 con #fff) */
+:root {
+  --nn-btn-orange: #cc4a0e;  --nn-btn-amber: #a16207;  --nn-btn-cyan: #0e7490;
+  --nn-btn-teal: #0f766e;    --nn-btn-emerald: #047857; --nn-btn-rose: #be123c;
+  --nn-btn-badge: #d70015;   --nn-btn-badge-warn: #c2410c;
+  --taller-btn-primary: var(--nn-btn-orange);
+}
+
+/* ── Oscuro (también cuando todavía no hay data-theme) ── */
+html:not([data-theme="light"]) {
+  --nn-c-text:   #edf0f7;  --nn-c-muted:  #8f9bb8;  --nn-c-faint: #7f8cab;
+  --nn-c-ok:     #34d399;  --nn-c-warn:   #fbbf24;  --nn-c-info:  #60a5fa;
+  --nn-c-accent: #fb923c;  --nn-c-danger: #fb7185;  --nn-c-violet:#a78bfa;
+  --nn-focus:    #fb923c;
+}
+/* ── Claro ── */
+html[data-theme="light"] {
+  --nn-c-text:   #1c1c1e;  --nn-c-muted:  #55555b;  --nn-c-faint: #5c5c62;
+  --nn-c-ok:     #136f34;  --nn-c-warn:   #8a4b08;  --nn-c-info:  #1d4ed8;
+  --nn-c-accent: #a63c00;  --nn-c-danger: #b91c3c;  --nn-c-violet:#6d28d9;
+  --nn-focus:    #a63c00;
+  --ios-label-2: rgba(60, 60, 67, .78);   /* antes .68 → 4,2:1; ahora ≥ 4,7:1 */
+}
+
+/* ── Foco visible con el mismo color en todas las pantallas (teclado / lector) ── */
+:where(button, a[href], [role="button"], [tabindex]:not([tabindex="-1"]), input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--nn-focus, #fb923c) !important; outline-offset: 2px !important;
+}
+
+/* ── Preferencia del sistema «más contraste» ── */
+@media (prefers-contrast: more) {
+  html:not([data-theme="light"]) { --nn-c-muted: #b9c2d6; --nn-c-faint: #aab4cb; --nn-line: rgba(255,255,255,.30); --nn-line-2: rgba(255,255,255,.45); }
+  html[data-theme="light"]       { --nn-c-muted: #3a3a40; --nn-c-faint: #45454b; --nn-line: rgba(0,0,0,.42); --nn-line-2: rgba(0,0,0,.58); --ios-label-2: rgba(0,0,0,.82); }
+  :where(.card, .quick-action, .panel-card, .kpi) { border-color: var(--nn-line-2, currentColor) !important; }
+}
+/* ── Modo de colores forzados de Windows/Android ── */
+@media (forced-colors: active) {
+  :where(.card, .quick-action, .panel-card, .kpi, button, input, select, textarea) { border: 1px solid CanvasText !important; }
+  :where(button, a[href], [role="button"], input, select, textarea):focus-visible { outline: 2px solid Highlight !important; }
+}
